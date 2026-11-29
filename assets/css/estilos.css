@@ -243,6 +243,45 @@ section + section { border-block-start: 1px solid var(--border); }
   [popover]:not(.\:popover-open) { display: none; }
 }
 
+/* Desplegable «Docs»: lista anidada en el menú colapsado, popover en la fila ancha */
+.dropdown-trigger {
+  font: inherit; color: var(--text); background: none; border: 0; cursor: pointer;
+  inline-size: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
+  padding: 0.55rem 0.8rem; border-radius: 6px; text-align: start;
+}
+.dropdown-trigger:hover { background: var(--surface-2); }
+.dropdown-trigger:focus-visible, .site-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dropdown-trigger svg { inline-size: 1rem; block-size: 1rem; transition: rotate 0.15s; }
+.dropdown-trigger[aria-expanded="true"] svg { rotate: 180deg; }
+.dropdown-trigger.es-actual { font-weight: 650; }
+.dropdown-list { list-style: none; margin: 0; padding: 0 0 0.25rem 0.75rem; }
+.dropdown-list[hidden] { display: none; }
+
+.site-header.is-wide {
+  .dropdown-trigger { inline-size: auto; padding: 0.4rem 0.7rem; font-size: 0.95rem; }
+  .dropdown-trigger.es-actual { box-shadow: inset 0 -2px 0 var(--accent); }
+  .dropdown-list[popover] {
+    position: absolute;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block;
+    inset: auto; height: auto;
+    inline-size: max-content; min-inline-size: 13rem;
+    margin: 0.5rem 0 0; padding: 0.5rem; overflow: visible;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+  .dropdown-list::before { content: ""; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: 0.5rem; }
+  /* Oculta la lista hasta que el script le pone popover, para no ensanchar la fila medida */
+  .dropdown-list:not(:is(:popover-open, .\:popover-open)) { display: none; }
+  .dropdown-list:is(:popover-open, .\:popover-open) { display: grid; }
+  .dropdown-list a { padding: 0.5rem 0.8rem; font-size: 0.95rem; }
+  .dropdown-list a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent); }
+}
+@supports not (position-area: block-end) {
+  .site-header.is-wide .dropdown-list[popover] { position: fixed; margin: 0; }
+}
+
 .site-header.is-wide {
   .menu-button { display: none; }
   .site-menu {

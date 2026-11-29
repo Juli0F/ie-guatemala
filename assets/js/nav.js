@@ -5,13 +5,26 @@
   if (!header) return;
   const inner = header.querySelector(".header-inner");
   const menu = header.querySelector(".site-menu");
+  const disparador = menu.querySelector(".dropdown-trigger");
+  const submenu = menu.querySelector(".dropdown-list");
   let ultimoAncho = 0;
+  let submenuEnAncho = null;
+
+  // Submenú: popover en la fila ancha; lista que se expande con hidden en el menú colapsado
+  function sincronizarSubmenu(ancho) {
+    if (!submenu || submenuEnAncho === ancho) return;
+    submenuEnAncho = ancho;
+    if (ancho) submenu.setAttribute("popover", "auto");
+    else submenu.removeAttribute("popover");
+    submenu.hidden = !ancho;
+    disparador.setAttribute("aria-expanded", "false");
+  }
 
   function sincronizar() {
     const ancho = inner.clientWidth;
     const esAncho = header.classList.contains("is-wide");
     // en modo colapsado solo se vuelve a medir si la cabecera creció
-    if (!esAncho && ancho <= ultimoAncho) return;
+    if (!esAncho && ancho <= ultimoAncho) { sincronizarSubmenu(false); return; }
     ultimoAncho = ancho;
 
     const estabaAbierto = menu.matches(":popover-open, .\\:popover-open");
@@ -23,7 +36,37 @@
       menu.setAttribute("popover", "auto");
       if (estabaAbierto) menu.showPopover?.();
     }
+    sincronizarSubmenu(cabe);
     requestAnimationFrame(() => header.classList.remove("is-measuring"));
+  }
+
+  if (submenu) {
+    // Menú colapsado: el botón expande o contrae la lista anidada
+    disparador.addEventListener("click", () => {
+      if (submenu.hasAttribute("popover")) return; // en la fila ancha lo abre popovertarget
+      submenu.hidden = !submenu.hidden;
+      disparador.setAttribute("aria-expanded", String(!submenu.hidden));
+    });
+    // Fila ancha: el estado nativo del popover manda en aria-expanded
+    submenu.addEventListener("toggle", (e) => {
+      if (!submenu.hasAttribute("popover")) return;
+      disparador.setAttribute("aria-expanded", String(e.newState === "open"));
+      if (e.newState === "open" && !CSS.supports("position-area", "block-end")) {
+        const b = disparador.getBoundingClientRect();
+        const t = submenu.getBoundingClientRect();
+        let top = b.bottom + 8;
+        if (top + t.height > innerHeight) top = Math.max(0, b.top - t.height - 8);
+        const left = Math.min(Math.max(0, b.right - t.width), innerWidth - t.width);
+        submenu.style.top = `${top}px`;
+        submenu.style.left = `${left}px`;
+      }
+    });
+    // Cerrar al salir con el teclado del bloque Docs
+    disparador.parentElement.addEventListener("focusout", (e) => {
+      if (submenu.hasAttribute("popover") && e.relatedTarget && !disparador.parentElement.contains(e.relatedTarget)) {
+        submenu.hidePopover?.();
+      }
+    });
   }
 
   const ro = new ResizeObserver(sincronizar);
