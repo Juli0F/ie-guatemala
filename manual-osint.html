@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name=color-scheme]').content=localStorage.getItem('color-scheme')??'light dark'}catch(e){}</script>
+  <title>Manual OSINT paso a paso: guía práctica con ejemplos de Guatemala</title>
+  <meta name="description" content="Manual OSINT en 10 pasos: preparar el equipo, búsqueda avanzada, preservar evidencia, verificar fotos y videos, evaluar fuentes y escribir el informe. Con ejemplos de Guatemala.">
+  <meta name="author" content="Julio Ixcoy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://juli0f.github.io/ie-guatemala/manual-osint.html">
+  <meta name="theme-color" content="#0b7a4b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="IE Guatemala">
+  <meta property="og:title" content="Manual OSINT paso a paso: guía práctica con ejemplos de Guatemala">
+  <meta property="og:description" content="Manual OSINT en 10 pasos: preparar el equipo, búsqueda avanzada, preservar evidencia, verificar fotos y videos, evaluar fuentes y escribir el informe. Con ejemplos de Guatemala.">
+  <meta property="og:url" content="https://juli0f.github.io/ie-guatemala/manual-osint.html">
+  <meta property="og:image" content="https://juli0f.github.io/ie-guatemala/assets/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qué se dice en redes, dónde y quién lo difunde. Guatemala, por departamento.">
+  <meta property="article:author" content="https://juli0f.github.io/ie-guatemala/#perfil">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-11-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manual OSINT paso a paso: guía práctica con ejemplos de Guatemala">
+  <meta name="twitter:description" content="Manual OSINT en 10 pasos: preparar el equipo, búsqueda avanzada, preservar evidencia, verificar fotos y videos, evaluar fuentes y escribir el informe.">
+  <meta name="twitter:image" content="https://juli0f.github.io/ie-guatemala/assets/img/compartir.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-osint.html#articulo",
+        "headline": "Manual OSINT paso a paso: cómo hacer una investigación de fuentes abiertas",
+        "description": "Manual OSINT en 10 pasos: preparar el equipo, búsqueda avanzada, preservar evidencia, verificar fotos y videos, evaluar fuentes y escribir el informe. Con ejemplos de Guatemala.",
+        "url": "https://juli0f.github.io/ie-guatemala/manual-osint.html",
+        "mainEntityOfPage": {"@id": "https://juli0f.github.io/ie-guatemala/manual-osint.html"},
+        "inLanguage": "es-GT",
+        "image": "https://juli0f.github.io/ie-guatemala/assets/img/compartir.png",
+        "author": {"@id": "https://juli0f.github.io/ie-guatemala/#autor"},
+        "publisher": {"@id": "https://juli0f.github.io/ie-guatemala/#autor"},
+        "isPartOf": {"@id": "https://juli0f.github.io/ie-guatemala/#sitio"},
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "about": [
+          {"@type": "Thing", "name": "OSINT", "alternateName": "Inteligencia de fuentes abiertas"},
+          {"@type": "Thing", "name": "Verificación de imágenes y videos"},
+          {"@type": "Thing", "name": "Geolocalización"},
+          {"@type": "Place", "name": "Guatemala"}
+        ],
+        "keywords": "manual OSINT, manual OSINT paso a paso, guía OSINT, cómo hacer OSINT, técnicas OSINT, OSINT para principiantes, OSINT Guatemala, búsqueda avanzada Google, Google dorks, WHOIS, DNS, crt.sh, registros públicos Guatemala, detección de imágenes generadas con IA, Wayback Machine, búsqueda inversa de imágenes, geolocalización, cronolocalización, código Admiralty, informe OSINT",
+        "proficiencyLevel": "Beginner",
+        "timeRequired": "PT20M"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-osint.html#migas",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://juli0f.github.io/ie-guatemala/"},
+          {"@type": "ListItem", "position": 2, "name": "OSINT en Guatemala", "item": "https://juli0f.github.io/ie-guatemala/osint-guatemala.html"},
+          {"@type": "ListItem", "position": 3, "name": "Manual OSINT paso a paso", "item": "https://juli0f.github.io/ie-guatemala/manual-osint.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-osint.html#preguntas",
+        "mainEntity": [
+          {"@type": "Question", "name": "¿Cuánto tiempo toma aprender OSINT?", "acceptedAnswer": {"@type": "Answer", "text": "Los operadores de búsqueda y la preservación de evidencia se aprenden en una tarde. La verificación de imágenes y la geolocalización toman semanas de práctica con casos reales. Lo que más tarda es el criterio para decidir cuánta confianza merece un hallazgo."}},
+          {"@type": "Question", "name": "¿Necesito saber programar para hacer OSINT?", "acceptedAnswer": {"@type": "Answer", "text": "No para empezar. Un navegador, una hoja de cálculo y los archivos web bastan para los pasos de este manual. Programar ayuda cuando el volumen crece, por ejemplo para clasificar miles de publicaciones."}},
+          {"@type": "Question", "name": "¿Qué hago si una fuente borra la publicación?", "acceptedAnswer": {"@type": "Answer", "text": "Si la archivaste antes en la Wayback Machine o en archive.today, y guardaste captura con fecha y huella SHA-256, conservas la evidencia. Si no, busca copias en esos archivos o en la caché de otros buscadores, y anota en el informe que el original ya no está disponible."}},
+          {"@type": "Question", "name": "¿Puedo investigar a una persona particular con OSINT?", "acceptedAnswer": {"@type": "Answer", "text": "Que sus datos estén en internet no lo vuelve aceptable. Este manual se centra en instituciones, contrataciones públicas, figuras públicas y contenido que circula. Reunir datos de una persona particular para ubicarla o exponerla puede causarle daño y chocar con el artículo 24 de la Constitución y la Ley de Acceso a la Información Pública."}}
+        ]
+      },
+      {"@type": "WebSite", "@id": "https://juli0f.github.io/ie-guatemala/#sitio", "name": "IE Guatemala", "url": "https://juli0f.github.io/ie-guatemala/"},
+      {"@type": "Person", "@id": "https://juli0f.github.io/ie-guatemala/#autor", "name": "Julio Ixcoy", "url": "https://juli0f.github.io/ie-guatemala/", "sameAs": ["https://github.com/Juli0F", "https://t.me/JulioPwn"], "jobTitle": "Desarrollador de software"}
+    ]
+  }
+  </script>
+  <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9 16 16 25 8M16 16 10 25M16 16l9 8" opacity=".55"/></g><circle cx="8" cy="9" r="3.2" fill="var(--tiktok)"/><circle cx="25" cy="8" r="2.6" fill="var(--instagram)"/><circle cx="16" cy="16" r="4.2" fill="var(--accent)"/><circle cx="10" cy="25" r="2.6" fill="var(--instagram)"/><circle cx="25" cy="24" r="3" fill="var(--tiktok)"/></svg>
+        <span>Julio Ixcoy</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="que-es-inteligencia.html">Qué es inteligencia</a></li>
+          <li><a href="osint-guatemala.html">OSINT en Guatemala</a></li>
+          <li><a href="manual-osint.html" aria-current="page">Manual OSINT</a></li>
+          <li><a href="manual-socmint.html">Manual SOCMINT</a></li>
+          <li><a href="herramientas.html">Herramientas</a></li>
+          <li><a href="proyectos/red-influencia.html">Narrativas y redes</a></li>
+        </ul>
+      </nav>
+      <button class="tema-boton" type="button" id="tema-boton">
+        <svg class="a-oscuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="a-oscuro visualmente-oculto">Cambiar a tema oscuro</span>
+        <svg class="a-claro" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <span class="a-claro visualmente-oculto">Cambiar a tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <article>
+      <section class="hero">
+        <div class="contenedor">
+          <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="osint-guatemala.html">OSINT en Guatemala</a></li>
+              <li><a href="manual-osint.html" aria-current="page">Manual OSINT</a></li>
+            </ol>
+          </nav>
+          <span class="eyebrow">Manual · OSINT · Paso a paso</span>
+          <h1>Manual OSINT paso a paso: cómo hacer una investigación de fuentes abiertas</h1>
+          <p class="respuesta-corta">Una investigación OSINT tiene diez pasos: preparar el equipo, definir la pregunta, planear las fuentes, buscar con operadores, preservar la evidencia, verificar imágenes y videos, evaluar las fuentes, ordenar los hallazgos, escribir el informe y cerrar el caso. Este manual explica cada uno con ejemplos de Guatemala y una lista de control al final.</p>
+          <p class="firma">Por <a href="index.html#perfil" rel="author">Julio Ixcoy</a> · Actualizado el <time datetime="2026-11-29">29 de noviembre de 2026</time> · Lectura de 20 minutos</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-indice">
+        <div class="contenedor prosa">
+          <div class="panel indice-pagina">
+            <h2 id="t-indice">Contenido del manual</h2>
+            <ol>
+              <li><a href="#antes">Antes de empezar</a></li>
+              <li><a href="#paso-1">Preparar el equipo</a></li>
+              <li><a href="#paso-2">Definir la pregunta</a></li>
+              <li><a href="#paso-3">Planear las fuentes</a></li>
+              <li><a href="#paso-4">Buscar con operadores</a></li>
+              <li><a href="#paso-5">Preservar la evidencia</a></li>
+              <li><a href="#paso-6">Verificar imágenes y videos</a></li>
+              <li><a href="#paso-7">Evaluar fuentes y datos</a></li>
+              <li><a href="#paso-8">Ordenar y analizar</a></li>
+              <li><a href="#paso-9">Escribir el informe</a></li>
+              <li><a href="#paso-10">Cerrar el caso</a></li>
+              <li><a href="#otras-tecnicas">Otras técnicas OSINT</a></li>
+              <li><a href="#lista-control">Lista de control</a></li>
+              <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            </ol>
+          </div>
+
+          <h2 id="antes">Antes de empezar: qué cubre este manual</h2>
+          <p>OSINT es una de las disciplinas de inteligencia; si quieres el panorama completo, lee <a href="que-es-inteligencia.html">qué es inteligencia, sus tipos y su ciclo</a>. Si todavía no tienes claro qué es OSINT o en qué se diferencia de SOCMINT, empieza por <a href="osint-guatemala.html">OSINT en Guatemala: qué es, cómo se hace y con qué herramientas</a>. Este manual es la parte práctica: qué hacer, en qué orden y cómo dejar constancia.</p>
+          <p>Uso un caso de ejemplo de principio a fin: <strong>un video que circula en redes afirma que una colonia de Mixco lleva una semana sin agua y que la municipalidad no responde.</strong> Es un caso típico: tiene una afirmación verificable, un lugar, una fecha y una institución pública. Si quieres seguir el método sobre redes sociales con volumen, el <a href="manual-socmint.html">manual SOCMINT</a> continúa donde este termina.</p>
+          <div class="aviso">
+            <p><strong>Límite ético desde el principio.</strong> Este manual trata sobre contenido que circula, instituciones, contrataciones públicas y figuras públicas. No sirve para ubicar, perfilar o exponer a personas particulares. Hacerlo puede causar daño real y chocar con la ley guatemalteca, como se explica en la <a href="osint-guatemala.html#marco-legal">sección de marco legal</a>.</p>
+          </div>
+
+          <h2 id="paso-1" class="paso-titulo"><span class="num">Paso 1</span>Preparar el equipo de trabajo</h2>
+          <p>Antes de abrir el primer enlace, separa la investigación de tu vida digital. Así evitas que tus búsquedas personales contaminen los resultados y que tu cuenta personal deje rastro en lo que investigas.</p>
+          <ul>
+            <li><strong>Un perfil de navegador solo para investigar.</strong> Firefox y Chrome permiten crear perfiles separados, con su propio historial y sus propias sesiones.</li>
+            <li><strong>Una carpeta por caso</strong>, con subcarpetas para capturas, descargas y notas. Nombra los archivos con fecha al inicio: <code>2026-11-29_video-mixco.mp4</code>.</li>
+            <li><strong>Una bitácora.</strong> Una hoja de cálculo o un documento donde anotas cada búsqueda, cada enlace abierto, la hora y lo que encontraste, aunque no haya resultado útil.</li>
+            <li><strong>La zona horaria clara.</strong> Guatemala usa UTC−6 todo el año, sin horario de verano. Muchas plataformas y archivos registran la hora en UTC; anota siempre cuál de las dos usas.</li>
+            <li><strong>Mirar sin interactuar.</strong> No des «me gusta», no sigas cuentas y no comentes. Cualquier interacción avisa a quien investigas y altera lo que estudias.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> perfil de navegador limpio, carpeta del caso creada y bitácora abierta con la primera fila.</p></div>
+
+          <h2 id="paso-2" class="paso-titulo"><span class="num">Paso 2</span>Definir la pregunta y el alcance</h2>
+          <p>Una investigación sin pregunta crece sin control. Escribe una sola pregunta que se pueda responder con sí, no, una fecha, un lugar o un número, y ponle límites.</p>
+          <figure class="codigo">
+            <figcaption id="c-pregunta">Plantilla de pregunta, con el caso de ejemplo</figcaption>
+            <pre role="region" aria-labelledby="c-pregunta" tabindex="0"><code>Pregunta:     ¿El video sobre la falta de agua en una colonia de Mixco
+              es reciente y corresponde a ese lugar?
+Lugar:        Mixco, departamento de Guatemala
+Periodo:      del 15 al 29 de noviembre de 2026
+Fuera:        quién tiene la culpa del corte; otras colonias
+Entrega:      nota de una página con nivel de confianza
+Fecha límite: 1 de diciembre de 2026</code></pre>
+          </figure>
+          <p>Lo que queda fuera importa tanto como lo que entra. Si en medio de la investigación aparece una pregunta nueva, anótala en la bitácora para después y no la persigas ahora.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una pregunta escrita, con lugar, periodo, exclusiones y formato de entrega.</p></div>
+
+          <h2 id="paso-3" class="paso-titulo"><span class="num">Paso 3</span>Planear las fuentes</h2>
+          <p>Antes de buscar, haz una lista de dónde podría estar la respuesta. Ordena las fuentes de la más confiable a la menos confiable y marca cuáles vas a consultar.</p>
+        </div>
+        <div class="contenedor">
+          <div class="tabla-scroll" tabindex="0" role="region" aria-labelledby="t-fuentes">
+            <table>
+              <caption id="t-fuentes">Fuentes abiertas útiles en Guatemala</caption>
+              <thead>
+                <tr><th scope="col">Tipo</th><th scope="col">Ejemplos en Guatemala</th><th scope="col">Qué responde</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Normas y actos oficiales</th><td><a href="https://www.dca.gob.gt/">Diario de Centro América</a>, <a href="https://www.congreso.gob.gt/">Congreso de la República</a></td><td>Qué se publicó, aprobó o decretó y en qué fecha</td></tr>
+                <tr><th scope="row">Contrataciones públicas</th><td><a href="https://www.guatecompras.gt/">Guatecompras</a></td><td>Quién compró qué, a quién y por cuánto</td></tr>
+                <tr><th scope="row">Información pública de oficio</th><td>Portales de transparencia de ministerios y municipalidades; solicitudes por el Decreto 57-2008</td><td>Presupuesto, personal, contratos y datos que la institución está obligada a publicar</td></tr>
+                <tr><th scope="row">Empresas</th><td><a href="https://www.registromercantil.gob.gt/">Registro Mercantil</a></td><td>Si una empresa existe y desde cuándo</td></tr>
+                <tr><th scope="row">Estadística</th><td><a href="https://www.ine.gob.gt/">Instituto Nacional de Estadística</a></td><td>Población y servicios por departamento y municipio, por ejemplo para comparar volúmenes</td></tr>
+                <tr><th scope="row">Medios</th><td>Diarios nacionales, radios y medios digitales locales; <a href="https://www.gdeltproject.org/">GDELT</a> para monitorear</td><td>Qué se reportó y cuándo; quién lo dijo primero</td></tr>
+                <tr><th scope="row">Redes sociales</th><td>TikTok, Instagram, X, Facebook</td><td>Qué circula, quién lo publicó y cuándo. Ver el <a href="manual-socmint.html">manual SOCMINT</a></td></tr>
+                <tr><th scope="row">Mapas e imágenes</th><td>Google Maps y Street View, Google Earth Pro (imágenes históricas), OpenStreetMap</td><td>Si un lugar coincide con lo que se ve en una foto o video</td></tr>
+                <tr><th scope="row">Archivos web</th><td><a href="https://web.archive.org/">Wayback Machine</a>, <a href="https://archive.ph/">archive.today</a></td><td>Cómo se veía una página antes y si algo se borró</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="contenedor prosa">
+          <p style="margin-block-start:1.25rem">En el caso de ejemplo, el plan sería: la red donde apareció el video, los avisos de la municipalidad y de la empresa de agua en sus cuentas oficiales, noticias locales de esas fechas y Street View para comparar el lugar.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una lista corta de fuentes, ordenada, con las que quedan fuera anotadas en la bitácora.</p></div>
+
+          <h2 id="paso-4" class="paso-titulo"><span class="num">Paso 4</span>Buscar con operadores avanzados</h2>
+          <p>Los buscadores aceptan operadores que filtran los resultados. Se les conoce también como <em>Google dorks</em>. Estos son los que más uso; funcionan en Google y la mayoría también en Bing.</p>
+          <figure class="codigo">
+            <figcaption id="c-operadores">Operadores de búsqueda con ejemplos de Guatemala</figcaption>
+            <pre role="region" aria-labelledby="c-operadores" tabindex="0"><code>"sin agua" Mixco                 frase exacta entre comillas
+site:gob.gt "plan de contingencia" agua    solo sitios del Estado
+site:muniguate.com OR site:gob.gt agua   uno u otro sitio
+filetype:pdf site:gob.gt "contrato" pipas   solo archivos PDF
+intitle:"corte de agua" Mixco    la frase en el título
+agua Mixco -fútbol               excluye una palabra
+agua Mixco after:2026-11-15 before:2026-11-30   rango de fechas</code></pre>
+          </figure>
+          <p>Algunos consejos que ahorran tiempo:</p>
+          <ul>
+            <li>Busca también como habla la gente: «no cae agua», «sin chorro», «pipas», además de la forma oficial «suspensión del servicio».</li>
+            <li>Revisa que los dominios existan antes de usarlos en <code>site:</code>. Los de las municipalidades cambian y no todos terminan en <code>.gob.gt</code>.</li>
+            <li>Repite las búsquedas importantes en otro buscador. Cada uno indexa cosas distintas.</li>
+            <li>Anota cada búsqueda en la bitácora, también las que no dieron nada. Una búsqueda vacía es un dato: sugiere que algo no se publicó o se borró.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una lista de enlaces candidatos, cada uno con la búsqueda que lo encontró.</p></div>
+
+          <h2 id="paso-5" class="paso-titulo"><span class="num">Paso 5</span>Preservar la evidencia</h2>
+          <p>En internet las cosas desaparecen. Una publicación se borra, una página se edita o un perfil se vuelve privado. Preserva todo lo que pueda terminar en tu informe en el momento en que lo encuentras, no después.</p>
+          <ol>
+            <li><strong>Archiva la página.</strong> Pega la URL en <a href="https://web.archive.org/save">Save Page Now</a> de la Wayback Machine o en archive.today. Guarda el enlace al archivo en la bitácora.</li>
+            <li><strong>Haz una captura completa</strong> donde se vean la URL y la fecha del sistema. Firefox tiene captura de página completa en el menú contextual.</li>
+            <li><strong>Descarga el archivo original</strong> si es un PDF, una imagen o un video, y guárdalo sin modificar.</li>
+            <li><strong>Calcula su huella SHA-256.</strong> La huella identifica el archivo: si alguien lo cambia, aunque sea un píxel, la huella cambia. Sirve para demostrar que tu evidencia no se alteró.</li>
+          </ol>
+          <figure class="codigo">
+            <figcaption id="c-hash">Calcular la huella SHA-256 de un archivo</figcaption>
+            <pre role="region" aria-labelledby="c-hash" tabindex="0"><code># Windows (PowerShell)
+Get-FileHash .\2026-11-29_video-mixco.mp4 -Algorithm SHA256
+
+# macOS o Linux
+shasum -a 256 2026-11-29_video-mixco.mp4</code></pre>
+          </figure>
+          <p>Anota en la bitácora una fila por evidencia: fecha y hora de captura, URL original, enlace al archivo web, nombre del archivo local y huella.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> cada evidencia archivada, descargada y con su huella registrada.</p></div>
+
+          <h2 id="paso-6" class="paso-titulo"><span class="num">Paso 6</span>Verificar imágenes y videos</h2>
+          <p>La mayor parte de la desinformación visual no es falsa: es real pero vieja, o real pero de otro lugar. La verificación responde tres preguntas: quién lo publicó primero, dónde se grabó y cuándo.</p>
+          <h3>¿Quién lo publicó primero?</h3>
+          <p>Saca varios fotogramas del video y búscalos en buscadores de imágenes: Google Lens, Bing, Yandex y TinEye. Cada uno encuentra cosas distintas. Ordena los resultados por fecha y busca la publicación más antigua.</p>
+          <figure class="codigo">
+            <figcaption id="c-fotogramas">Extraer un fotograma por segundo con ffmpeg</figcaption>
+            <pre role="region" aria-labelledby="c-fotogramas" tabindex="0"><code>ffmpeg -i 2026-11-29_video-mixco.mp4 -vf fps=1 fotograma_%03d.png</code></pre>
+          </figure>
+          <p>Si prefieres no usar la terminal, la extensión <a href="https://weverify.eu/verification-plugin/">InVID-WeVerify</a> extrae fotogramas clave y lanza las búsquedas inversas desde el navegador.</p>
+          <h3>¿Dónde se grabó?</h3>
+          <p>Busca en la imagen todo lo que identifique un lugar: rótulos de tiendas, nombres de calles, números de zona, placas de vehículos, logotipos de buses, iglesias, torres de telefonía y la forma de las montañas. Luego compara con Street View o con imágenes satelitales. Un rótulo de «Colonia» o un número de zona reduce mucho la búsqueda en el área metropolitana.</p>
+          <h3>¿Cuándo se grabó?</h3>
+          <ul>
+            <li><strong>Lo que se ve:</strong> clima, vegetación seca o verde (la época de lluvia va de mayo a octubre), construcciones que existen o no según las imágenes históricas de Google Earth Pro.</li>
+            <li><strong>Las sombras:</strong> con <a href="https://www.suncalc.org/">SunCalc</a> comparas la dirección y el largo de las sombras con la posición del sol en una fecha y hora.</li>
+            <li><strong>Los metadatos:</strong> <a href="https://exiftool.org/">ExifTool</a> lee fecha, cámara y a veces coordenadas. Pero las redes sociales suelen borrar esos datos al subir el archivo; su ausencia no prueba nada.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> primera publicación identificada, lugar confirmado o descartado y fecha estimada, cada uno con su evidencia.</p></div>
+
+          <h2 id="paso-7" class="paso-titulo"><span class="num">Paso 7</span>Evaluar fuentes y datos</h2>
+          <p>No todo lo que encuentras vale lo mismo. Una forma clara de calificarlo es el código Admiralty, usado en inteligencia, que separa dos preguntas: qué tan confiable es la fuente y qué tan creíble es el dato.</p>
+        </div>
+        <div class="contenedor">
+          <div class="tabla-scroll" tabindex="0" role="region" aria-labelledby="t-admiralty">
+            <table>
+              <caption id="t-admiralty">Código Admiralty simplificado</caption>
+              <thead>
+                <tr><th scope="col">Fuente</th><th scope="col">Significa</th><th scope="col">Dato</th><th scope="col">Significa</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>Confiable: historial sin errores</td><td>1</td><td>Confirmado por otras fuentes independientes</td></tr>
+                <tr><th scope="row">B</th><td>Normalmente confiable</td><td>2</td><td>Probablemente cierto</td></tr>
+                <tr><th scope="row">C</th><td>Bastante confiable</td><td>3</td><td>Posiblemente cierto</td></tr>
+                <tr><th scope="row">D</th><td>Normalmente no confiable</td><td>4</td><td>Dudoso</td></tr>
+                <tr><th scope="row">E</th><td>No confiable</td><td>5</td><td>Improbable</td></tr>
+                <tr><th scope="row">F</th><td>No se puede juzgar</td><td>6</td><td>No se puede juzgar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="contenedor prosa">
+          <p style="margin-block-start:1.25rem">Un aviso oficial de la municipalidad sobre un corte programado sería <strong>A1</strong> si lo confirma la empresa de agua. Un video de una cuenta anónima creada la semana pasada, sin otra confirmación, sería <strong>F3</strong> aunque se vea convincente. Califica cada dato por separado: una fuente confiable también se equivoca.</p>
+          <p>Desconfía más de lo que confirma lo que esperabas encontrar. Antes de aceptar una conclusión, escribe qué evidencia te haría cambiar de opinión y búscala.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> cada hallazgo con su calificación de fuente y de dato.</p></div>
+
+          <h2 id="paso-8" class="paso-titulo"><span class="num">Paso 8</span>Ordenar y analizar</h2>
+          <p>Con la evidencia calificada, ordénala para ver qué responde a la pregunta. Tres formatos sencillos cubren casi todos los casos:</p>
+          <ul>
+            <li><strong>Línea de tiempo.</strong> Cada hecho con su fecha y hora, en orden. En el ejemplo: aviso de mantenimiento, primeras quejas, publicación del video, respuesta oficial. Las contradicciones de fechas saltan a la vista.</li>
+            <li><strong>Tabla de afirmaciones.</strong> Una fila por afirmación del video («una semana sin agua», «la municipalidad no responde»), con la evidencia a favor, en contra y la calificación.</li>
+            <li><strong>Mapa de relaciones.</strong> Cuando hay varias cuentas, empresas o instituciones, dibuja quién se relaciona con quién. Para volúmenes grandes, el <a href="manual-socmint.html#paso-9">paso 9 del manual SOCMINT</a> explica cómo hacerlo con Neo4j.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una respuesta tentativa a la pregunta, con la evidencia que la sostiene y la que la contradice.</p></div>
+
+          <h2 id="paso-9" class="paso-titulo"><span class="num">Paso 9</span>Escribir el informe</h2>
+          <p>Un buen informe OSINT se puede leer en un minuto y revisar en una hora. La respuesta va primero; el método y las evidencias, después.</p>
+          <figure class="codigo">
+            <figcaption id="c-informe">Estructura de un informe OSINT</figcaption>
+            <pre role="region" aria-labelledby="c-informe" tabindex="0"><code>1. Pregunta         la misma del paso 2, sin cambios
+2. Respuesta corta  dos o tres oraciones, con nivel de confianza
+3. Hallazgos        uno por párrafo, cada uno con su calificación (A1, C3...)
+4. Método           fuentes consultadas, búsquedas y herramientas
+5. Limitaciones     qué no se pudo verificar y por qué
+6. Anexos           bitácora, capturas, enlaces archivados y huellas</code></pre>
+          </figure>
+          <p>Usa lenguaje de probabilidad y sé coherente: «casi seguro», «probable», «posible», «poco probable». Separa lo que viste de lo que deduces. Y nunca afirmes intención: puedes mostrar que un video es de 2023 y circula como si fuera de hoy, pero no que quien lo compartió quería engañar.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> un informe que otra persona puede repetir con tus anexos y llegar a la misma conclusión.</p></div>
+
+          <h2 id="paso-10" class="paso-titulo"><span class="num">Paso 10</span>Cerrar el caso</h2>
+          <p>Terminar el informe no termina el trabajo. Decide qué guardas, por cuánto tiempo y qué borras.</p>
+          <ul>
+            <li>Conserva la bitácora, el informe y las evidencias que lo sostienen, con sus huellas.</li>
+            <li>Borra los datos personales que recogiste y no usaste, en especial de personas particulares.</li>
+            <li>Anota qué aprendiste: búsquedas que funcionaron, fuentes que fallaron, cuánto tiempo tomó. Esa nota mejora el siguiente caso.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> caso archivado, datos innecesarios eliminados y lecciones anotadas.</p></div>
+
+          <h2 id="otras-tecnicas">Otras técnicas OSINT según el tipo de fuente</h2>
+          <p>El caso del video cubre las técnicas más comunes. Según la pregunta, quizá necesites alguna de estas.</p>
+
+          <h3 id="dominios">Dominios e infraestructura web</h3>
+          <p>Sirven para saber quién está detrás de un sitio, desde cuándo existe y qué otros sitios comparten su infraestructura. Es el punto de partida para detectar páginas que imitan a una institución o a un medio.</p>
+          <ul>
+            <li><strong>Registro del dominio:</strong> la consulta WHOIS o RDAP muestra la fecha de creación, el registrador y los servidores de nombres. Un sitio de «noticias» creado hace dos semanas merece más dudas. Los datos del dueño suelen estar ocultos por privacidad.</li>
+            <li><strong>Registros DNS:</strong> muestran a qué servidor apunta el dominio y qué servicio de correo usa.</li>
+            <li><strong>Certificados TLS:</strong> en <a href="https://crt.sh/">crt.sh</a> aparecen los certificados emitidos para un dominio y sus subdominios, a veces con nombres que revelan otros proyectos del mismo dueño.</li>
+            <li><strong>Historial:</strong> la Wayback Machine muestra cómo se veía el sitio antes, y si cambió de tema o de dueño.</li>
+          </ul>
+          <figure class="codigo">
+            <figcaption id="c-dns">Consultas pasivas de dominio desde la terminal</figcaption>
+            <pre role="region" aria-labelledby="c-dns" tabindex="0"><code># Registros DNS (Windows, macOS y Linux)
+nslookup -type=A ejemplo.com.gt
+nslookup -type=MX ejemplo.com.gt
+
+# Certificados emitidos para el dominio y sus subdominios
+https://crt.sh/?q=%25.ejemplo.com.gt</code></pre>
+          </figure>
+          <p>Escanear puertos o probar contraseñas en un servidor ya no es OSINT: es una prueba activa que necesita autorización escrita del dueño del sistema.</p>
+
+          <h3 id="registros-publicos">Registros públicos de Guatemala</h3>
+          <ul>
+            <li><strong>Guatecompras:</strong> concursos, adjudicaciones y proveedores del Estado. Busca por NIT del proveedor o por entidad compradora.</li>
+            <li><strong>Registro Mercantil:</strong> existencia, fecha de inscripción y datos básicos de sociedades y empresas.</li>
+            <li><strong>Diario de Centro América:</strong> decretos, acuerdos gubernativos, nombramientos y edictos.</li>
+            <li><strong>Congreso de la República:</strong> iniciativas de ley, votaciones y actas de sesiones.</li>
+            <li><strong>Solicitudes de información pública:</strong> si un dato no está publicado, puedes pedirlo a la institución con la Ley de Acceso a la Información Pública (Decreto 57-2008). Guarda el número de solicitud y la respuesta como evidencia.</li>
+          </ul>
+
+          <h3 id="contenido-manipulado">Imágenes editadas y contenido generado con IA</h3>
+          <p>Las herramientas de detección automática fallan con frecuencia, en ambos sentidos. Úsalas como una pista más, nunca como prueba única.</p>
+          <ul>
+            <li><strong>Análisis de nivel de error (ELA):</strong> <a href="https://fotoforensics.com/">FotoForensics</a> resalta zonas de una imagen comprimidas de forma distinta, que pueden indicar edición. Una imagen recomprimida varias veces por redes da resultados poco confiables.</li>
+            <li><strong>Señales visuales:</strong> texto deformado en rótulos, manos y orejas extrañas, sombras que no coinciden, reflejos imposibles.</li>
+            <li><strong>Audio:</strong> voces clonadas con entonación plana o respiraciones ausentes. Compara con grabaciones verificadas de la misma persona.</li>
+            <li><strong>Lo que más sirve sigue siendo lo básico:</strong> encontrar la primera publicación y comprobar si alguna fuente confiable registró el hecho.</li>
+          </ul>
+
+          <h3 id="foros-canales">Foros, grupos y canales públicos</h3>
+          <p>Mucha conversación ocurre fuera de las redes grandes: canales públicos de Telegram, grupos abiertos de Facebook, secciones de comentarios de medios. Se buscan con los mismos operadores del paso 4 (<code>site:t.me "agua" Mixco</code>) y se preservan igual que cualquier otra fuente. Los grupos cerrados o privados quedan fuera: entrar con una identidad inventada ya no es una fuente abierta.</p>
+        </div>
+      </section>
+
+      <section id="lista-control" aria-labelledby="t-lista">
+        <div class="contenedor prosa">
+          <span class="eyebrow">Para imprimir</span>
+          <h2 id="t-lista">Lista de control OSINT</h2>
+          <ul class="lista-control">
+            <li>Perfil de navegador separado y bitácora abierta.</li>
+            <li>Una pregunta escrita, con lugar, periodo y exclusiones.</li>
+            <li>Lista de fuentes ordenada por confianza.</li>
+            <li>Cada búsqueda anotada, también las vacías.</li>
+            <li>Cada evidencia archivada, descargada y con huella SHA-256.</li>
+            <li>Primera publicación, lugar y fecha verificados en imágenes y videos.</li>
+            <li>Cada hallazgo calificado por fuente y por dato.</li>
+            <li>Línea de tiempo o tabla de afirmaciones armada.</li>
+            <li>Informe con respuesta corta, método y limitaciones.</li>
+            <li>Datos personales innecesarios eliminados al cerrar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="preguntas" aria-labelledby="t-preguntas">
+        <div class="contenedor prosa">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 id="t-preguntas">Preguntas frecuentes sobre el manual OSINT</h2>
+          <details class="detalle">
+            <summary>¿Cuánto tiempo toma aprender OSINT?</summary>
+            <p>Los operadores de búsqueda y la preservación de evidencia se aprenden en una tarde. La verificación de imágenes y la geolocalización toman semanas de práctica con casos reales. Lo que más tarda es el criterio para decidir cuánta confianza merece un hallazgo.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Necesito saber programar para hacer OSINT?</summary>
+            <p>No para empezar. Un navegador, una hoja de cálculo y los archivos web bastan para los pasos de este manual. Programar ayuda cuando el volumen crece, por ejemplo para clasificar miles de publicaciones.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Qué hago si una fuente borra la publicación?</summary>
+            <p>Si la archivaste antes en la Wayback Machine o en archive.today, y guardaste captura con fecha y huella SHA-256, conservas la evidencia. Si no, busca copias en esos archivos o en la caché de otros buscadores, y anota en el informe que el original ya no está disponible.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Puedo investigar a una persona particular con OSINT?</summary>
+            <p>Que sus datos estén en internet no lo vuelve aceptable. Este manual se centra en instituciones, contrataciones públicas, figuras públicas y contenido que circula. Reunir datos de una persona particular para ubicarla o exponerla puede causarle daño y chocar con el artículo 24 de la Constitución y la Ley de Acceso a la Información Pública.</p>
+          </details>
+          <p style="margin-block-start:1.5rem">Siguiente lectura: <a href="manual-socmint.html">Manual SOCMINT paso a paso</a>, para aplicar este método a TikTok, Instagram y X con cientos o miles de publicaciones.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contenedor">
+      <span>© 2026 Julio Ixcoy</span>
+      <span>Actualizado el <time datetime="2026-11-29">29 de noviembre de 2026</time> · <a href="index.html">← Inicio</a></span>
+    </div>
+  </footer>
+</body>
+</html>

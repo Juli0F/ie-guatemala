@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name=color-scheme]').content=localStorage.getItem('color-scheme')??'light dark'}catch(e){}</script>
+  <title>Manual SOCMINT paso a paso: TikTok, Instagram y X en Guatemala</title>
+  <meta name="description" content="Manual SOCMINT en 10 pasos: diccionario de búsqueda en español chapín, recolección en TikTok, Instagram y X, transcripción con Whisper, geolocalización, clasificación de narrativas y análisis de redes.">
+  <meta name="author" content="Julio Ixcoy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://juli0f.github.io/ie-guatemala/manual-socmint.html">
+  <meta name="theme-color" content="#0b7a4b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:site_name" content="IE Guatemala">
+  <meta property="og:title" content="Manual SOCMINT paso a paso: TikTok, Instagram y X en Guatemala">
+  <meta property="og:description" content="Manual SOCMINT en 10 pasos: diccionario de búsqueda, recolección en TikTok, Instagram y X, transcripción con Whisper, geolocalización, clasificación de narrativas y análisis de redes.">
+  <meta property="og:url" content="https://juli0f.github.io/ie-guatemala/manual-socmint.html">
+  <meta property="og:image" content="https://juli0f.github.io/ie-guatemala/assets/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qué se dice en redes, dónde y quién lo difunde. Guatemala, por departamento.">
+  <meta property="article:author" content="https://juli0f.github.io/ie-guatemala/#perfil">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-11-29">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manual SOCMINT paso a paso: TikTok, Instagram y X en Guatemala">
+  <meta name="twitter:description" content="Manual SOCMINT en 10 pasos: diccionario de búsqueda, recolección, transcripción, geolocalización, clasificación de narrativas y análisis de redes.">
+  <meta name="twitter:image" content="https://juli0f.github.io/ie-guatemala/assets/img/compartir.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-socmint.html#articulo",
+        "headline": "Manual SOCMINT paso a paso: cómo investigar TikTok, Instagram y X en Guatemala",
+        "description": "Manual SOCMINT en 10 pasos: diccionario de búsqueda en español chapín, recolección en TikTok, Instagram y X, transcripción con Whisper, geolocalización, clasificación de narrativas y análisis de redes.",
+        "url": "https://juli0f.github.io/ie-guatemala/manual-socmint.html",
+        "mainEntityOfPage": {"@id": "https://juli0f.github.io/ie-guatemala/manual-socmint.html"},
+        "inLanguage": "es-GT",
+        "image": "https://juli0f.github.io/ie-guatemala/assets/img/compartir.png",
+        "author": {"@id": "https://juli0f.github.io/ie-guatemala/#autor"},
+        "publisher": {"@id": "https://juli0f.github.io/ie-guatemala/#autor"},
+        "isPartOf": {"@id": "https://juli0f.github.io/ie-guatemala/#sitio"},
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "about": [
+          {"@type": "Thing", "name": "SOCMINT", "alternateName": "Inteligencia de redes sociales"},
+          {"@type": "Thing", "name": "Análisis de narrativas en redes sociales"},
+          {"@type": "Thing", "name": "Análisis de redes sociales (SNA)"},
+          {"@type": "Thing", "name": "Comportamiento inauténtico coordinado"},
+          {"@type": "Place", "name": "Guatemala"}
+        ],
+        "keywords": "manual SOCMINT, SOCMINT paso a paso, guía SOCMINT, cómo hacer SOCMINT, SOCMINT Guatemala, investigar TikTok, investigar Instagram, investigar X, TikTok Research API, Meta Content Library, API de X, Zeeschuimer, 4CAT, Whisper, análisis de narrativas, libro de códigos, kappa de Cohen, comportamiento coordinado, Neo4j, intermediación",
+        "proficiencyLevel": "Expert",
+        "timeRequired": "PT25M"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-socmint.html#migas",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://juli0f.github.io/ie-guatemala/"},
+          {"@type": "ListItem", "position": 2, "name": "OSINT en Guatemala", "item": "https://juli0f.github.io/ie-guatemala/osint-guatemala.html"},
+          {"@type": "ListItem", "position": 3, "name": "Manual SOCMINT paso a paso", "item": "https://juli0f.github.io/ie-guatemala/manual-socmint.html"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://juli0f.github.io/ie-guatemala/manual-socmint.html#preguntas",
+        "mainEntity": [
+          {"@type": "Question", "name": "¿Se pueden usar cuentas falsas para hacer SOCMINT?", "acceptedAnswer": {"@type": "Answer", "text": "Las plataformas lo prohíben en sus términos de uso, y una cuenta falsa que sigue, comenta o pide acceso a grupos privados cruza la línea del engaño. Para observar contenido público basta una cuenta de trabajo con datos reales que no interactúe, o las vías oficiales de investigación de cada plataforma."}},
+          {"@type": "Question", "name": "¿Instagram tiene API para buscar publicaciones?", "acceptedAnswer": {"@type": "Answer", "text": "No para el público general. La vía oficial para investigación es la Meta Content Library, que requiere una solicitud aprobada. Para trabajos pequeños, Zeeschuimer guarda lo que ves mientras navegas y 4CAT lo analiza después."}},
+          {"@type": "Question", "name": "¿Cuántas publicaciones necesito para un análisis de narrativas?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de la pregunta. Para describir de qué se habla en un tema y un mes, unos cientos de publicaciones bien elegidas suelen bastar. Para comparar departamentos o semanas, se necesitan suficientes casos en cada grupo para que las diferencias no sean ruido."}},
+          {"@type": "Question", "name": "¿Una cuenta con muchas conexiones es un bot o una cuenta pagada?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente. Una métrica de red describe la posición de una cuenta en la conversación. Medios, periodistas y figuras públicas suelen ser centrales sin hacer nada irregular. La coordinación se sostiene con varias señales a la vez, nunca con una sola."}}
+        ]
+      },
+      {"@type": "WebSite", "@id": "https://juli0f.github.io/ie-guatemala/#sitio", "name": "IE Guatemala", "url": "https://juli0f.github.io/ie-guatemala/"},
+      {"@type": "Person", "@id": "https://juli0f.github.io/ie-guatemala/#autor", "name": "Julio Ixcoy", "url": "https://juli0f.github.io/ie-guatemala/", "sameAs": ["https://github.com/Juli0F", "https://t.me/JulioPwn"], "jobTitle": "Desarrollador de software"}
+    ]
+  }
+  </script>
+  <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9 16 16 25 8M16 16 10 25M16 16l9 8" opacity=".55"/></g><circle cx="8" cy="9" r="3.2" fill="var(--tiktok)"/><circle cx="25" cy="8" r="2.6" fill="var(--instagram)"/><circle cx="16" cy="16" r="4.2" fill="var(--accent)"/><circle cx="10" cy="25" r="2.6" fill="var(--instagram)"/><circle cx="25" cy="24" r="3" fill="var(--tiktok)"/></svg>
+        <span>Julio Ixcoy</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="que-es-inteligencia.html">Qué es inteligencia</a></li>
+          <li><a href="osint-guatemala.html">OSINT en Guatemala</a></li>
+          <li><a href="manual-osint.html">Manual OSINT</a></li>
+          <li><a href="manual-socmint.html" aria-current="page">Manual SOCMINT</a></li>
+          <li><a href="herramientas.html">Herramientas</a></li>
+          <li><a href="proyectos/red-influencia.html">Narrativas y redes</a></li>
+        </ul>
+      </nav>
+      <button class="tema-boton" type="button" id="tema-boton">
+        <svg class="a-oscuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="a-oscuro visualmente-oculto">Cambiar a tema oscuro</span>
+        <svg class="a-claro" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <span class="a-claro visualmente-oculto">Cambiar a tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <article>
+      <section class="hero">
+        <div class="contenedor">
+          <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="osint-guatemala.html">OSINT en Guatemala</a></li>
+              <li><a href="manual-socmint.html" aria-current="page">Manual SOCMINT</a></li>
+            </ol>
+          </nav>
+          <span class="eyebrow">Manual · SOCMINT · Paso a paso</span>
+          <h1>Manual SOCMINT paso a paso: cómo investigar TikTok, Instagram y X en Guatemala</h1>
+          <p class="respuesta-corta">Un análisis SOCMINT pasa por diez pasos: preparar el entorno, definir la pregunta, armar un diccionario de búsqueda, recolectar por plataforma, transcribir los videos, normalizar y seudonimizar, ubicar el contenido, clasificar las narrativas, analizar la red de cuentas y escribir el informe. Este manual explica cada paso con ejemplos de Guatemala y el código que uso en este sitio.</p>
+          <p class="firma">Por <a href="index.html#perfil" rel="author">Julio Ixcoy</a> · Actualizado el <time datetime="2026-11-29">29 de noviembre de 2026</time> · Lectura de 25 minutos</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-indice">
+        <div class="contenedor prosa">
+          <div class="panel indice-pagina">
+            <h2 id="t-indice">Contenido del manual</h2>
+            <ol>
+              <li><a href="#antes">Antes de empezar</a></li>
+              <li><a href="#paso-1">Preparar el entorno</a></li>
+              <li><a href="#paso-2">Pregunta y plataformas</a></li>
+              <li><a href="#paso-3">Diccionario de búsqueda</a></li>
+              <li><a href="#paso-4">Recolectar por plataforma</a></li>
+              <li><a href="#paso-5">Transcribir los videos</a></li>
+              <li><a href="#paso-6">Normalizar y seudonimizar</a></li>
+              <li><a href="#paso-7">Ubicar el contenido</a></li>
+              <li><a href="#paso-8">Clasificar narrativas</a></li>
+              <li><a href="#paso-9">Analizar la red</a></li>
+              <li><a href="#paso-10">Informe y límites éticos</a></li>
+              <li><a href="#lista-control">Lista de control</a></li>
+              <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            </ol>
+          </div>
+
+          <h2 id="antes">Antes de empezar: OSINT, SOCMINT y este manual</h2>
+          <p>SOCMINT es la parte de OSINT que trabaja con redes sociales. La diferencia con el <a href="manual-osint.html">manual OSINT</a> es la escala: allá se verifica una afirmación; aquí se describen cientos o miles de publicaciones para responder qué se dice, dónde y quién lo difunde. Las técnicas de verificación y preservación del manual OSINT siguen valiendo para cada publicación que cites.</p>
+          <p>El ejemplo de este manual es el que desarrollo en <a href="proyectos/red-influencia.html">Narrativas y redes</a>: <strong>la conversación sobre el agua en TikTok, Instagram y X, comparando el área metropolitana con Quetzaltenango.</strong></p>
+          <div class="aviso">
+            <p><strong>Los datos del proyecto son sintéticos.</strong> Los ejemplos de código y de columnas son los que uso, pero los datos publicados en el sitio no describen cuentas ni publicaciones reales.</p>
+          </div>
+
+          <h2 id="paso-1" class="paso-titulo"><span class="num">Paso 1</span>Preparar el entorno</h2>
+          <p>Además de lo que pide el <a href="manual-osint.html#paso-1">paso 1 del manual OSINT</a> (perfil de navegador aparte, carpeta del caso y bitácora), las redes sociales piden cuidados propios:</p>
+          <ul>
+            <li><strong>Cuenta de trabajo, no cuenta falsa.</strong> Algunas plataformas muestran poco sin iniciar sesión. Usa una cuenta de trabajo con datos reales y no la uses para interactuar. Las cuentas que suplantan a otra persona o inventan una identidad violan los términos de uso y cruzan la línea del engaño.</li>
+            <li><strong>El algoritmo aprende de ti.</strong> Lo que te muestra el «Para ti» de TikTok depende de lo que viste antes. No lo uses como muestra: es un reflejo de tu historial, no de la conversación.</li>
+            <li><strong>Guarda el contexto.</strong> Una publicación sin sus comentarios, su fecha y la cuenta que la publicó pierde la mitad del sentido.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> entorno separado, cuenta de trabajo sin interacciones y bitácora del caso.</p></div>
+
+          <h2 id="paso-2" class="paso-titulo"><span class="num">Paso 2</span>Definir la pregunta y elegir plataformas</h2>
+          <p>La pregunta de SOCMINT suele tener tres partes: tema, lugar y periodo. «¿Qué se dijo sobre la escasez de agua en el área metropolitana y en Quetzaltenango entre el 1 de octubre y el 30 de noviembre, y qué cuentas lo difundieron?»</p>
+          <p>Luego elige las plataformas según dónde ocurre la conversación, no según cuál es más fácil de consultar:</p>
+          <ul>
+            <li><strong>TikTok:</strong> donde más circula la queja ciudadana en video. Lo importante está en el audio, no en la descripción.</li>
+            <li><strong>Instagram:</strong> medios, municipalidades, figuras públicas y creadores locales. Mucho contenido vive en historias que duran 24 horas.</li>
+            <li><strong>X:</strong> periodistas, analistas y cuentas políticas. Es menor en usuarios, pero marca la agenda de los medios.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> pregunta con tema, lugar y periodo, y una justificación de por qué cada plataforma entra o queda fuera.</p></div>
+
+          <h2 id="paso-3" class="paso-titulo"><span class="num">Paso 3</span>Armar el diccionario de búsqueda</h2>
+          <p>El diccionario es la lista de palabras, frases y hashtags que definen el tema. De él depende lo que encuentras y lo que se te escapa. Un diccionario hecho solo con lenguaje oficial pierde la mayor parte de la conversación.</p>
+        </div>
+        <div class="contenedor">
+          <div class="tabla-scroll" tabindex="0" role="region" aria-labelledby="t-diccionario">
+            <table>
+              <caption id="t-diccionario">Diccionario de búsqueda para el tema agua (extracto)</caption>
+              <thead>
+                <tr><th scope="col">Tipo</th><th scope="col">Ejemplos</th><th scope="col">Por qué</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Términos oficiales</th><td>suspensión del servicio, abastecimiento, ley de aguas</td><td>Así escriben las instituciones y los medios</td></tr>
+                <tr><th scope="row">Habla cotidiana</th><td>sin agua, no cae agua, sin chorro, pipas, camión cisterna</td><td>Así se queja la gente; «chorro» es el grifo en Guatemala</td></tr>
+                <tr><th scope="row">Hashtags</th><td>#SinAgua, #Mixco, #Xela</td><td>Agrupan conversación, pero también atraen contenido ajeno</td></tr>
+                <tr><th scope="row">Lugares</th><td>Mixco, Villa Nueva, zona 18, Xela, Quetzaltenango</td><td>«Xela» es como casi todos llaman a Quetzaltenango</td></tr>
+                <tr><th scope="row">Variantes y errores</th><td>sin agüa, sinagua, ahua</td><td>Las búsquedas no corrigen la ortografía</td></tr>
+                <tr><th scope="row">Exclusiones</th><td>agua de coco, agua bendita, «agua» en letras de canciones</td><td>Reducen falsos positivos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="contenedor prosa">
+          <p style="margin-block-start:1.25rem">Recuerda los idiomas mayas: en el altiplano parte de la conversación ocurre en k'iche', kaqchikel o mam, sobre todo en audio. Si no los cubres, dilo en las limitaciones del informe.</p>
+          <p>El diccionario se prueba antes de usarlo. Busca a mano, revisa 50 resultados y cuenta cuántos son del tema. Si la mitad no lo son, ajusta las exclusiones. En el repositorio, el diccionario completo vive en <code>analisis/libro_codigos.json</code>.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> un diccionario probado, con términos de inclusión, exclusiones y la fecha de su versión.</p></div>
+
+          <h2 id="paso-4" class="paso-titulo"><span class="num">Paso 4</span>Recolectar por plataforma</h2>
+          <p>Cada plataforma tiene una vía oficial distinta. Las condiciones de acceso cambian a menudo: revisa la página de cada una antes de planificar.</p>
+          <h3>TikTok</h3>
+          <p>La <a href="https://developers.tiktok.com/products/research-api/">TikTok Research API</a> da acceso a videos, cuentas y comentarios públicos a investigadores aprobados. Revisa si tu institución y tu país califican. Sin acceso aprobado, la alternativa es la búsqueda manual con captura mediante Zeeschuimer.</p>
+          <h3>Instagram</h3>
+          <p>Instagram no tiene una API pública de búsqueda. La vía oficial es la <a href="https://transparency.meta.com/researchtools/meta-content-library">Meta Content Library</a>, también por solicitud. Para trabajos pequeños uso <a href="https://github.com/digitalmethodsinitiative/zeeschuimer">Zeeschuimer</a>, una extensión de Firefox que guarda lo que ves al navegar, y <a href="https://github.com/digitalmethodsinitiative/4cat">4CAT</a> para analizarlo.</p>
+          <h3>X</h3>
+          <p>La <a href="https://developer.x.com/">API de X</a> requiere una cuenta de desarrollador de pago. La búsqueda reciente cubre los últimos siete días y acepta operadores en la consulta:</p>
+          <figure class="codigo">
+            <figcaption id="c-x">Consulta para la búsqueda reciente de la API de X</figcaption>
+            <pre role="region" aria-labelledby="c-x" tabindex="0"><code>("sin agua" OR "no cae agua" OR "sin chorro" OR pipas)
+(Mixco OR "Villa Nueva" OR Xela OR Quetzaltenango)
+lang:es -is:retweet</code></pre>
+          </figure>
+          <p>El operador <code>place_country:GT</code> existe, pero solo devuelve publicaciones con ubicación etiquetada, que son muy pocas. Es mejor filtrar por nombres de lugares, como en el ejemplo. Así funciona la búsqueda en vivo del sitio, en <code>analisis/servidor_local.py</code>.</p>
+          <div class="aviso">
+            <p><strong>Sobre los extractores automáticos.</strong> Las herramientas que prometen «bajar todo» de una red suelen violar sus términos y recoger datos de personas que no esperan aparecer en una base. Prefiero menos volumen por vías oficiales.</p>
+          </div>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> archivos crudos por plataforma, con la consulta exacta y la fecha de recolección anotadas.</p></div>
+
+          <h2 id="paso-5" class="paso-titulo"><span class="num">Paso 5</span>Transcribir los videos</h2>
+          <p>En TikTok y en los reels de Instagram la descripción suele decir poco: «😡😡 #fyp». Lo que se afirma está en el audio. <a href="https://github.com/openai/whisper">Whisper</a> transcribe en tu computadora, sin enviar los videos a ningún servicio. Necesita ffmpeg instalado.</p>
+          <figure class="codigo">
+            <figcaption id="c-whisper">Transcribir un video con Whisper</figcaption>
+            <pre role="region" aria-labelledby="c-whisper" tabindex="0"><code>pip install -U openai-whisper
+whisper video.mp4 --model small --language Spanish --output_format srt</code></pre>
+          </figure>
+          <p>El formato <code>srt</code> guarda el tiempo de cada frase, útil para citar el segundo exacto. Revisa a mano una muestra: Whisper se equivoca con nombres propios, lugares y modismos, y suele inventar texto en los silencios o cuando hay música de fondo.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una transcripción por video, unida a su publicación por el identificador.</p></div>
+
+          <h2 id="paso-6" class="paso-titulo"><span class="num">Paso 6</span>Normalizar y seudonimizar</h2>
+          <p>Cada plataforma entrega los datos en un formato distinto. Llévalos todos a una sola tabla con las mismas columnas. Esta es la plantilla del proyecto, en <code>data/crudo/plantilla_publicaciones.csv</code>:</p>
+          <figure class="codigo">
+            <figcaption id="c-columnas">Columnas de la tabla unificada</figcaption>
+            <pre role="region" aria-labelledby="c-columnas" tabindex="0"><code>id_publicacion, plataforma, fecha, cuenta, tipo_cuenta, seguidores,
+bio_ubicacion, texto, hashtags, transcripcion, ubicacion_etiquetada,
+interaccion, cuenta_objetivo, menciones, vistas, me_gusta,
+comentarios, compartidos</code></pre>
+          </figure>
+          <p>Antes de analizar, reemplaza el nombre de las cuentas de particulares por un seudónimo estable. Así puedes seguir a una cuenta a lo largo del análisis sin exponerla. Las instituciones, los medios y las figuras públicas pueden conservar su nombre.</p>
+          <figure class="codigo">
+            <figcaption id="c-seudonimo">Seudonimizar cuentas con una clave secreta (Python)</figcaption>
+            <pre role="region" aria-labelledby="c-seudonimo" tabindex="0"><code>import hmac, hashlib
+
+CLAVE = b"guardala-fuera-del-repositorio"
+
+def seudonimo(cuenta: str, plataforma: str) -&gt; str:
+    huella = hmac.new(CLAVE, cuenta.lower().encode(), hashlib.sha256).hexdigest()
+    return f"{plataforma[:2]}_{huella[:10]}"
+
+seudonimo("@cuenta_ejemplo", "tiktok")   # 'ti_…' siempre el mismo valor</code></pre>
+          </figure>
+          <p>La clave impide que alguien recupere el nombre probando cuentas conocidas. Guárdala fuera del repositorio y no la publiques.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> una sola tabla, con columnas iguales para las tres plataformas y cuentas de particulares seudonimizadas.</p></div>
+
+          <h2 id="paso-7" class="paso-titulo"><span class="num">Paso 7</span>Ubicar el contenido en el territorio</h2>
+          <p>Casi ninguna publicación trae coordenadas. Para comparar departamentos hay que inferir el lugar, y decir con qué confianza. Uso tres niveles:</p>
+          <ul>
+            <li><strong>Alta:</strong> la publicación tiene ubicación etiquetada.</li>
+            <li><strong>Media:</strong> el texto, los hashtags o el audio nombran un municipio o un lugar conocido.</li>
+            <li><strong>Baja:</strong> solo la biografía de la cuenta indica un lugar.</li>
+          </ul>
+          <p>El diccionario de lugares del proyecto, en <code>analisis/geografia_gt.json</code>, une municipios y apodos con su departamento, por ejemplo «Xela» con Quetzaltenango. Reporta siempre los resultados por departamento con su nivel de confianza, y no mezcles la alta con la baja sin decirlo.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> cada publicación con departamento y nivel de confianza, o marcada como «sin ubicación».</p></div>
+
+          <h2 id="paso-8" class="paso-titulo"><span class="num">Paso 8</span>Clasificar narrativas con un libro de códigos</h2>
+          <p>Una narrativa es una forma repetida de explicar un tema: «la municipalidad no hace nada», «el agua se la llevan las empresas», «la ley de aguas es la solución». El libro de códigos define cada una con reglas que otra persona pueda aplicar igual.</p>
+          <ol>
+            <li><strong>Lee antes de definir.</strong> Revisa una muestra de publicaciones y anota las explicaciones que se repiten.</li>
+            <li><strong>Escribe las categorías</strong> con nombre, definición, ejemplos que entran y ejemplos que no.</li>
+            <li><strong>Codifica a mano con otra persona.</strong> Las dos clasifican la misma muestra de 200 publicaciones sin hablar entre sí.</li>
+            <li><strong>Mide el acuerdo</strong> con la kappa de Cohen. Si no llega a 0,70, las definiciones son ambiguas: reescríbelas y repite.</li>
+            <li><strong>Automatiza después,</strong> con reglas de palabras o un modelo, y compara su resultado con la codificación manual.</li>
+          </ol>
+          <figure class="codigo">
+            <figcaption id="c-kappa">Medir el acuerdo entre dos codificadores (Python)</figcaption>
+            <pre role="region" aria-labelledby="c-kappa" tabindex="0"><code>from sklearn.metrics import cohen_kappa_score
+
+ana  = ["muni_no_responde", "empresas", "ley_aguas", "muni_no_responde"]
+beto = ["muni_no_responde", "empresas", "muni_no_responde", "muni_no_responde"]
+
+print(cohen_kappa_score(ana, beto))</code></pre>
+          </figure>
+          <p>La clasificación dice de qué habla una publicación, no si lo que afirma es cierto ni qué postura toma. Esas dos cosas se codifican a mano y en una muestra.</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> libro de códigos con acuerdo medido y todas las publicaciones clasificadas por tema y narrativa.</p></div>
+
+          <h2 id="paso-9" class="paso-titulo"><span class="num">Paso 9</span>Analizar la red de cuentas</h2>
+          <p>Para saber quién difunde una narrativa, arma una red: cada cuenta es un nodo y cada respuesta, cita, mención o duo es una arista dirigida de quien interactúa hacia quien recibe. Con esa red se calculan tres métricas útiles:</p>
+          <ul>
+            <li><strong>Influencia (PageRank):</strong> una cuenta pesa más si interactúan con ella cuentas que también pesan. Señala a quién se escucha.</li>
+            <li><strong>Intermediación:</strong> cuántos caminos cortos pasan por una cuenta. Señala a quien conecta grupos que de otro modo no se hablan.</li>
+            <li><strong>Comunidades:</strong> grupos de cuentas que interactúan más entre sí que con el resto, por ejemplo con el algoritmo de Louvain.</li>
+          </ul>
+          <figure class="codigo">
+            <figcaption id="c-cypher">Cuentas que más conectan grupos en el tema agua (Neo4j, Cypher)</figcaption>
+            <pre role="region" aria-labelledby="c-cypher" tabindex="0"><code>MATCH (c:Cuenta)-[:PUBLICO]-&gt;(:Publicacion)-[:TRATA_SOBRE]-&gt;(:Tema {id: "agua"})
+WITH DISTINCT c
+RETURN c.id, c.tipo, c.comunidad, c.intermediacion
+ORDER BY c.intermediacion DESC
+LIMIT 10;</code></pre>
+          </figure>
+          <p>El modelo completo de nodos y relaciones está en <code>neo4j/narrativas.cypher</code> del repositorio, y las métricas se calculan en Python con <code>analisis/sna.py</code>.</p>
+          <h3>Coocurrencia de hashtags</h3>
+          <p>Además de la red de cuentas, arma una red de hashtags: dos etiquetas se unen cada vez que aparecen en la misma publicación. Los grupos que se forman muestran cómo se encuadra un tema. Si #SinAgua aparece junto a #Corrupción en un departamento y junto a #Lluvias en otro, la conversación no es la misma aunque use la misma etiqueta.</p>
+          <h3>Análisis temporal</h3>
+          <p>Cuenta las publicaciones por hora y por día, y marca encima los hechos conocidos: anuncios oficiales, notas de prensa, sesiones del Congreso. Un pico que llega antes que la noticia sugiere que la conversación nació en redes; uno que llega después, que la amplificaron los medios. La hora de publicación también ayuda a revisar si una cuenta dice estar en Guatemala (UTC−6) y publica siempre en horario de otro continente.</p>
+          <h3>Correlación entre plataformas</h3>
+          <p>Un mismo video o texto suele saltar de TikTok a Instagram y a X. Busca la primera aparición con las técnicas de verificación del <a href="manual-osint.html#paso-6">manual OSINT</a> para saber dónde nació una narrativa. Vincular cuentas de distintas plataformas por nombre de usuario o foto solo tiene sentido para medios, instituciones, figuras públicas o redes que parecen coordinadas, nunca para perfilar a personas particulares.</p>
+          <h3>Señales de coordinación</h3>
+          <p>Las redes también muestran posibles campañas coordinadas. Algunas señales: muchas cuentas creadas en las mismas fechas, el mismo texto publicado por varias cuentas en pocos minutos, horarios de actividad idénticos, nombres con el mismo patrón de letras y números. Ninguna señal sola prueba coordinación. Reporta cuántas coinciden y deja la conclusión en «posible» o «probable».</p>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> red de interacciones, métricas por cuenta y una lista de posibles señales de coordinación con su evidencia.</p></div>
+
+          <h2 id="paso-10" class="paso-titulo"><span class="num">Paso 10</span>Escribir el informe y respetar los límites</h2>
+          <p>El informe sigue la estructura del <a href="manual-osint.html#paso-9">paso 9 del manual OSINT</a>, con tres agregados propios de SOCMINT:</p>
+          <ul>
+            <li><strong>Volumen normalizado.</strong> Mil publicaciones en el departamento de Guatemala y cien en Quetzaltenango no significan que el problema sea diez veces mayor: también hay más población y más usuarios. Compara por habitantes o contra la línea base de cada lugar.</li>
+            <li><strong>Sesgos de la muestra.</strong> Qué plataformas, idiomas y periodos quedaron fuera, y qué porcentaje de publicaciones no se pudo ubicar.</li>
+            <li><strong>Recomendaciones medibles.</strong> Si el informe sugiere qué hacer, cada sugerencia dice cómo saber si funcionó.</li>
+          </ul>
+          <h3>Límites que no cruzo</h3>
+          <ul>
+            <li>Solo contenido público y solo por vías que respetan los términos de cada plataforma.</li>
+            <li>No entro a grupos privados ni pido acceso con identidades inventadas.</li>
+            <li>No publico el texto de publicaciones de particulares ni sus nombres de usuario.</li>
+            <li>No vendo ni comparto bases de datos de personas. La ley guatemalteca considera dato sensible las opiniones políticas (Decreto 57-2008, artículo 9).</li>
+            <li>Una métrica de red describe la posición de una cuenta. No prueba intención, pago ni culpa.</li>
+          </ul>
+          <div class="resultado-paso"><p><strong>Resultado del paso:</strong> informe con volumen normalizado, sesgos declarados y datos personales protegidos.</p></div>
+        </div>
+      </section>
+
+      <section id="lista-control" aria-labelledby="t-lista">
+        <div class="contenedor prosa">
+          <span class="eyebrow">Para imprimir</span>
+          <h2 id="t-lista">Lista de control SOCMINT</h2>
+          <ul class="lista-control">
+            <li>Cuenta de trabajo sin interacciones y perfil de navegador aparte.</li>
+            <li>Pregunta con tema, lugar y periodo; plataformas justificadas.</li>
+            <li>Diccionario probado con habla cotidiana, lugares y exclusiones.</li>
+            <li>Recolección por vías oficiales, con consulta y fecha anotadas.</li>
+            <li>Videos transcritos y una muestra revisada a mano.</li>
+            <li>Tabla unificada y cuentas de particulares seudonimizadas.</li>
+            <li>Cada publicación con departamento y nivel de confianza.</li>
+            <li>Libro de códigos con acuerdo medido (kappa ≥ 0,70).</li>
+            <li>Red de interacciones con métricas y señales de coordinación.</li>
+            <li>Informe con volumen normalizado, sesgos y límites éticos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="preguntas" aria-labelledby="t-preguntas">
+        <div class="contenedor prosa">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 id="t-preguntas">Preguntas frecuentes sobre el manual SOCMINT</h2>
+          <details class="detalle">
+            <summary>¿Se pueden usar cuentas falsas para hacer SOCMINT?</summary>
+            <p>Las plataformas lo prohíben en sus términos de uso, y una cuenta falsa que sigue, comenta o pide acceso a grupos privados cruza la línea del engaño. Para observar contenido público basta una cuenta de trabajo con datos reales que no interactúe, o las vías oficiales de investigación de cada plataforma.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Instagram tiene API para buscar publicaciones?</summary>
+            <p>No para el público general. La vía oficial para investigación es la Meta Content Library, que requiere una solicitud aprobada. Para trabajos pequeños, Zeeschuimer guarda lo que ves mientras navegas y 4CAT lo analiza después.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Cuántas publicaciones necesito para un análisis de narrativas?</summary>
+            <p>Depende de la pregunta. Para describir de qué se habla en un tema y un mes, unos cientos de publicaciones bien elegidas suelen bastar. Para comparar departamentos o semanas, se necesitan suficientes casos en cada grupo para que las diferencias no sean ruido.</p>
+          </details>
+          <details class="detalle">
+            <summary>¿Una cuenta con muchas conexiones es un bot o una cuenta pagada?</summary>
+            <p>No necesariamente. Una métrica de red describe la posición de una cuenta en la conversación. Medios, periodistas y figuras públicas suelen ser centrales sin hacer nada irregular. La coordinación se sostiene con varias señales a la vez, nunca con una sola.</p>
+          </details>
+          <p style="margin-block-start:1.5rem">Para ver este método aplicado, abre <a href="proyectos/red-influencia.html">Narrativas y redes</a> o el análisis de <a href="temas/politica-guatemala-redes.html">política en Guatemala en redes sociales</a>. ¿Quieres un análisis así para tu tema? <a href="https://t.me/JulioPwn">Escríbeme por Telegram</a>.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contenedor">
+      <span>© 2026 Julio Ixcoy</span>
+      <span>Actualizado el <time datetime="2026-11-29">29 de noviembre de 2026</time> · <a href="index.html">← Inicio</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -532,6 +532,42 @@ tbody tr:hover { background: var(--surface-2); }
 .barra-mini .relleno { block-size: 100%; background: var(--accent); border-radius: 999px; }
 .barra-mini .v { font-family: var(--mono); text-align: end; }
 
+/* ---------- Manuales paso a paso ---------- */
+.migas ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem; color: var(--muted); }
+.migas li + li::before { content: "/"; margin-inline-end: 0.4rem; }
+.firma { font-size: 0.92rem; color: var(--muted); margin-block: 1rem 0; }
+.respuesta-corta { font-size: 1.08rem; max-inline-size: 46rem; border-inline-start: 4px solid var(--accent); padding-inline-start: 1rem; margin-block: 1.25rem 0; }
+.indice-pagina ol { margin: 0; padding-inline-start: 1.25rem; columns: 2 16rem; }
+.indice-pagina li { margin-block-end: 0.3rem; }
+.prosa h3 { margin-block-start: 1.6rem; }
+.paso-titulo { scroll-margin-block-start: 5rem; }
+.paso-titulo .num { display: block; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
+.resultado-paso { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--accent); border-radius: var(--radius); padding: 0.8rem 1rem; margin-block: 1rem; }
+.resultado-paso p { margin: 0; }
+.codigo { margin: 1rem 0; }
+.codigo figcaption { margin: 0 0 0.35rem; }
+.codigo pre { margin: 0; overflow-x: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.55; }
+.codigo pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lista-control { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.lista-control li { padding-inline-start: 1.7rem; position: relative; }
+.lista-control li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.2em; inline-size: 1.05rem; block-size: 1.05rem; border: 2px solid var(--accent); border-radius: 4px; }
+.catalogo { container-type: inline-size; margin-block: 0.75rem 1.5rem; }
+.catalogo table { border-collapse: separate; border-spacing: 0; inline-size: 100%; }
+.catalogo tbody th { font-weight: 600; white-space: nowrap; }
+.catalogo tbody th .uso { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--accent); white-space: normal; }
+.catalogo td:nth-of-type(1) { min-inline-size: 16rem; }
+@container (width < 640px) {
+  .catalogo table, .catalogo caption, .catalogo thead, .catalogo tbody, .catalogo tr, .catalogo th, .catalogo td { display: block; }
+  .catalogo thead { display: none; }
+  .catalogo tr { border-block-end: 1px solid var(--border); padding-block: 0.4rem; }
+  .catalogo tbody th { background: var(--surface-2); border-block-end: 0; white-space: normal; }
+  .catalogo td { border-block-end: 0; padding-block: 0.25rem; min-inline-size: 0 !important; }
+  .catalogo td::before { font-weight: 600; color: var(--muted); }
+  .catalogo td:nth-of-type(1)::before { content: "Sirve para: "; }
+  .catalogo td:nth-of-type(2)::before { content: "Acceso: "; }
+}
+.manuales { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+
 /* ---------- Pie ---------- */
 .site-footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
