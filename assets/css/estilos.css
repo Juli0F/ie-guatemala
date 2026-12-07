@@ -746,3 +746,23 @@ td.num { font-variant-numeric: tabular-nums; text-align: end; white-space: nowra
 @media (prefers-reduced-motion: no-preference) {
   .tarjeta, .btn { transition: border-color 0.15s, filter 0.15s; }
 }
+
+/* ---------- Reflexiones ---------- */
+/* Quetzal que cruza una franja propia bajo el título, sin tapar el texto */
+.hero-vuelo { padding-block-end: 1rem; }
+.hero-vuelo::before { content: none; }
+.vuelo { margin-block-start: 1rem; block-size: clamp(8rem, 6rem + 6vw, 12rem); pointer-events: none; }
+.vuelo div { display: flex; justify-content: center; block-size: 100%; }
+.vuelo img { block-size: 100%; inline-size: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .vuelo div { animation: cruzar 16s linear infinite; }
+  .vuelo img { animation: planear 3.2s ease-in-out infinite alternate; }
+}
+@keyframes cruzar { from { transform: translateX(calc(-50% - 10rem)); } to { transform: translateX(calc(50% + 10rem)); } }
+@keyframes planear { from { transform: translateY(6%) rotate(-3deg); } to { transform: translateY(-6%) rotate(2deg); } }
+.eyebrow a { color: inherit; }
+.articulo { font-size: 1.125rem; line-height: 1.7; max-inline-size: 42rem; }
+.articulo h2 { margin-block-start: 2em; }
+.articulo ul { padding-inline-start: 1.25rem; }
+.articulo li + li { margin-block-start: 0.6em; }
+.volver { margin-block: 3rem 0; }
