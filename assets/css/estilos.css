@@ -621,7 +621,93 @@ tbody tr:hover { background: var(--surface-2); }
   background: var(--surface-2); color: var(--accent); border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 .candidato-cabecera .foto { object-fit: cover; object-position: center top; padding: 0; }
-.candidato-cabecera h3 { margin: 0; }
+.candidato-cabecera :is(h2, h3) { margin: 0; font-size: 1.25rem; }
+.fichas-candidatos.perfil { grid-template-columns: 1fr; }
+
+/* Árbol de planilla: candidato → síndicos y concejales → siguiente nivel */
+.arbol { --linea-arbol: color-mix(in srgb, var(--muted) 60%, transparent); overflow-x: auto; padding-block: 0.5rem 1rem; }
+.arbol:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+.arbol ul { list-style: none; margin: 0; padding: 1.4rem 0 0; display: flex; justify-content: center; position: relative; }
+.arbol > ul { padding-top: 0; inline-size: max-content; min-inline-size: 100%; }
+.arbol li { position: relative; padding: 1.4rem 0.5rem 0; display: flex; flex-direction: column; align-items: center; }
+.arbol > ul > li { padding-top: 0; }
+/* Conectores: línea horizontal entre hermanos y vertical hacia cada nodo */
+.arbol li::before, .arbol li::after {
+  content: ""; position: absolute; top: 0; block-size: 1.4rem; inline-size: 50%;
+  border-top: 2px solid var(--linea-arbol);
+}
+.arbol li::before { right: 50%; }
+.arbol li::after { left: 50%; border-left: 2px solid var(--linea-arbol); }
+.arbol li:first-child::before, .arbol li:last-child::after { border-top: 0; }
+.arbol li:only-child::before { display: none; }
+.arbol li:only-child::after { border-top: 0; }
+.arbol > ul > li::before, .arbol > ul > li::after { display: none; }
+.arbol ul ul::before {
+  content: ""; position: absolute; top: 0; left: 50%; block-size: 1.4rem;
+  border-left: 2px solid var(--linea-arbol);
+}
+.nodo {
+  display: grid; justify-items: center; gap: 0.2rem; inline-size: 11rem; padding: 0.8rem;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+  font: inherit; text-align: center; text-decoration: none; cursor: pointer;
+}
+.nodo small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+:is(a, button).nodo:hover { border-color: var(--accent); }
+:is(a, button).nodo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nodo-candidato { inline-size: 14rem; border: 2px solid var(--accent); }
+.nodo-candidato .inicial {
+  inline-size: 3.6rem; block-size: 3.6rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: 1.3rem; background: var(--surface-2); color: var(--accent);
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.nodo-candidato .foto { object-fit: cover; object-position: center top; padding: 0; }
+.nodo-pendiente { border-style: dashed; cursor: default; color: var(--muted); }
+
+/* Triángulo de advertencia junto a los porcentajes de la encuesta */
+.alerta-encuesta {
+  display: inline-grid; place-items: center; vertical-align: -0.2em;
+  inline-size: 1.6rem; block-size: 1.6rem; margin-inline-start: 0.15rem; padding: 0.2rem;
+  background: none; border: 0; border-radius: 50%; color: var(--pro); cursor: pointer;
+}
+.alerta-encuesta svg { inline-size: 100%; block-size: 100%; }
+.alerta-encuesta:hover { background: color-mix(in srgb, var(--pro) 15%, transparent); }
+.alerta-encuesta:focus-visible { outline: 2px solid var(--pro); outline-offset: 1px; }
+
+/* Página en construcción */
+.construccion { display: grid; justify-items: center; gap: 1rem; text-align: center; padding-block: 2rem 3rem; }
+.construccion-figura { position: relative; inline-size: min(16rem, 60vw); }
+.construccion-figura img { inline-size: 100%; block-size: auto; display: block; }
+.construccion-figura .martillo {
+  /* Sostenido junto al ala del quetzal; gira desde la punta del mango */
+  position: absolute; inline-size: 26%; inset-block-start: 8%; inset-inline-start: 49%;
+  transform-origin: 50% 95%; rotate: 15deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .construccion-figura .martillo { animation: martillar 1.1s ease-in-out infinite; }
+}
+@keyframes martillar {
+  0%, 100% { rotate: 15deg; }
+  45% { rotate: 70deg; }
+  55% { rotate: 62deg; }
+}
+
+/* Visor del PDF */
+.visor-pdf { inline-size: 100%; block-size: min(80dvh, 56rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+/* Mini ficha en modal */
+.ficha-modal {
+  inline-size: min(34rem, calc(100% - 2rem)); max-block-size: min(80dvh, 40rem);
+  padding: 1.4rem; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.ficha-modal[open] { display: grid; gap: 0.8rem; }
+.ficha-modal::backdrop { background: rgb(0 0 0 / 0.55); }
+.ficha-modal h2 { margin: 0; font-size: 1.25rem; }
+.ficha-modal p { margin: 0; }
+.ficha-modal ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; }
+.ficha-modal .btn { justify-self: end; }
+.candidato-secciones h3 { margin: 0 0 0.4rem; font-size: 0.82rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.candidato > p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
 .candidato-cabecera p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 .candidato h4 { margin: 0 0 0.4rem; font-size: 0.82rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .candidato ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.95rem; }

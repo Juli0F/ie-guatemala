@@ -284,6 +284,11 @@
         "Estado actual del caso por la tala en el parque Benito Juárez.",
         "Adjudicación final del NOG 30784093 en Guatecompras.",
         "Salario mensual de Q110,196.88 que circula en redes y prensa: no encontré la fuente en un formato que pudiera leer."
+      ],
+      "variantes": [
+        "Fernando López",
+        "Juan Fernando López",
+        "López Fuentes"
       ]
     },
     {
@@ -564,6 +569,11 @@
       },
       "pendientes": [
         "Partido para 2027: TODOS ya proclamó a Erick Tijerino."
+      ],
+      "variantes": [
+        "Raúl Izas",
+        "Raúl Izas Chávez",
+        "Izas Chávez"
       ]
     },
     {
@@ -621,7 +631,7 @@
       ]
     },
     {
-      "id": "jorge-roberto-soto",
+      "id": "jorge-roberto-soto-alcahe",
       "nombre": "Jorge Roberto Soto Alcahé",
       "estado": "mencionado",
       "encuesta": 4.5,
@@ -682,6 +692,9 @@
       },
       "pendientes": [
         "Partido para 2027: fue el candidato de Cabal en 2023, y ahora Juan Fernando López está en Cabal."
+      ],
+      "variantes": [
+        "Baltazar Pez"
       ]
     },
     {
@@ -723,7 +736,12 @@
             ]
           }
         ]
-      }
+      },
+      "variantes": [
+        "Patrick Gramajo",
+        "Patric Gramajo Matsui",
+        "Gramajo Matsui"
+      ]
     }
   ]
 }
