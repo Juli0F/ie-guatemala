@@ -22,3 +22,5 @@ Target.txt
 
 # Informes de auditoría (locales)
 informes/
+
+*.gitignore

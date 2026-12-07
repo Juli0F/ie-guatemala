@@ -607,6 +607,47 @@ tbody tr:hover { background: var(--surface-2); }
 }
 .manuales { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 
+/* ---------- Fichas de candidatos (demostración OSINT) ---------- */
+.fichas-candidatos { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); align-items: start; }
+.candidato {
+  container-type: inline-size;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.4rem; display: grid; gap: 1rem;
+}
+.candidato-cabecera { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; align-items: center; }
+.candidato-cabecera .inicial {
+  grid-row: span 2; inline-size: 3.2rem; block-size: 3.2rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 1.4rem;
+  background: var(--surface-2); color: var(--accent); border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.candidato-cabecera .foto { object-fit: cover; object-position: center top; padding: 0; }
+.candidato-cabecera h3 { margin: 0; }
+.candidato-cabecera p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.candidato h4 { margin: 0 0 0.4rem; font-size: 0.82rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.candidato ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.candidato-secciones { display: grid; gap: 1rem; }
+@container (width >= 34rem) {
+  .candidato-secciones { grid-template-columns: 1fr 1fr; }
+  .candidato-secciones .ancha { grid-column: 1 / -1; }
+}
+.estado {
+  display: inline-block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid currentColor; vertical-align: 0.1em; white-space: nowrap;
+}
+.estado.proclamado { color: var(--accent); }
+.estado.reportado { color: var(--contra); }
+.estado.mencionado { color: var(--neutral); }
+.estado.recurrente, .estado.otro-cargo { color: var(--muted); border-style: dashed; }
+.candidato p { margin: 0; }
+.candidato-nota { font-size: 0.9rem; color: var(--muted); }
+.fuente { display: block; font-size: 0.8rem; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.alerta-osint {
+  border-inline-start: 4px solid var(--pro); background: color-mix(in srgb, var(--pro) 8%, var(--surface));
+  padding: 0.75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0;
+}
+.alerta-osint ul { padding-inline-start: 1.1rem; }
+
 /* ---------- Pie ---------- */
 .site-footer { border-block-start: 1px solid var(--border); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }

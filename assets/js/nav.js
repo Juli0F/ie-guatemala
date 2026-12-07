@@ -5,19 +5,24 @@
   if (!header) return;
   const inner = header.querySelector(".header-inner");
   const menu = header.querySelector(".site-menu");
-  const disparador = menu.querySelector(".dropdown-trigger");
-  const submenu = menu.querySelector(".dropdown-list");
+  // Cada desplegable (Docs, Miscelánea…) es un botón seguido de su lista
+  const desplegables = [...menu.querySelectorAll(".nav-dropdown")].map((li) => ({
+    disparador: li.querySelector(".dropdown-trigger"),
+    submenu: li.querySelector(".dropdown-list"),
+  })).filter((d) => d.disparador && d.submenu);
   let ultimoAncho = 0;
   let submenuEnAncho = null;
 
-  // Submenú: popover en la fila ancha; lista que se expande con hidden en el menú colapsado
+  // Submenús: popover en la fila ancha; lista que se expande con hidden en el menú colapsado
   function sincronizarSubmenu(ancho) {
-    if (!submenu || submenuEnAncho === ancho) return;
+    if (submenuEnAncho === ancho) return;
     submenuEnAncho = ancho;
-    if (ancho) submenu.setAttribute("popover", "auto");
-    else submenu.removeAttribute("popover");
-    submenu.hidden = !ancho;
-    disparador.setAttribute("aria-expanded", "false");
+    for (const { disparador, submenu } of desplegables) {
+      if (ancho) submenu.setAttribute("popover", "auto");
+      else submenu.removeAttribute("popover");
+      submenu.hidden = !ancho;
+      disparador.setAttribute("aria-expanded", "false");
+    }
   }
 
   function sincronizar() {
@@ -40,7 +45,7 @@
     requestAnimationFrame(() => header.classList.remove("is-measuring"));
   }
 
-  if (submenu) {
+  for (const { disparador, submenu } of desplegables) {
     // Menú colapsado: el botón expande o contrae la lista anidada
     disparador.addEventListener("click", () => {
       if (submenu.hasAttribute("popover")) return; // en la fila ancha lo abre popovertarget
@@ -61,7 +66,7 @@
         submenu.style.left = `${left}px`;
       }
     });
-    // Cerrar al salir con el teclado del bloque Docs
+    // Cerrar al salir con el teclado del bloque del desplegable
     disparador.parentElement.addEventListener("focusout", (e) => {
       if (submenu.hasAttribute("popover") && e.relatedTarget && !disparador.parentElement.contains(e.relatedTarget)) {
         submenu.hidePopover?.();
