@@ -835,4 +835,5 @@ td.num { font-variant-numeric: tabular-nums; text-align: end; white-space: nowra
 .articulo h2 { margin-block-start: 2em; }
 .articulo ul { padding-inline-start: 1.25rem; }
 .articulo li + li { margin-block-start: 0.6em; }
+.articulo blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--accent); font-style: italic; }
 .volver { margin-block: 3rem 0; }
