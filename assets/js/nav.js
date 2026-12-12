@@ -116,6 +116,18 @@
   }, { threshold: [0, 0.35, 1] }).observe(hero);
 })();
 
+// Botón para pausar el barrido del radar (WCAG 2.2.2: animación continua que se pueda detener)
+(() => {
+  const boton = document.getElementById("radar-pausa");
+  const radar = document.querySelector(".radar");
+  if (!boton || !radar) return;
+  boton.setAttribute("aria-pressed", "false");
+  boton.addEventListener("click", () => {
+    const pausado = radar.classList.toggle("pausado");
+    boton.setAttribute("aria-pressed", String(pausado));
+  });
+})();
+
 // Las páginas cargan datos con fetch y módulos JS, que el navegador bloquea en file://
 if (location.protocol === "file:") {
   document.addEventListener("DOMContentLoaded", () => {

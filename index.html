@@ -60,7 +60,7 @@
           <span>Menú</span>
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="https://juli0f.github.io/">Inicio</a></li>
           <li class="nav-dropdown">
             <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="menu-docs" popovertarget="menu-docs">
               Docs
@@ -86,7 +86,7 @@
             </ul>
           </li>
           <li><a href="reflexiones/index.html">Reflexiones</a></li>
-          <li><a href="#perfil">Sobre mí</a></li>
+          <li><a href="https://juli0f.github.io/#perfil">Sobre mí</a></li>
         </ul>
       </nav>
       <button class="tema-boton" type="button" id="tema-boton">
@@ -100,6 +100,14 @@
 
   <main id="contenido">
     <section class="hero">
+      <div class="radar" aria-hidden="true">
+        <div class="radar-mapa"></div>
+        <div class="radar-barrido"></div>
+        <span class="radar-eco" style="--x: 55%; --y: 66%; --angulo: 163"></span>
+        <span class="radar-eco" style="--x: 66%; --y: 58%; --angulo: 117"></span>
+        <span class="radar-eco" style="--x: 58%; --y: 27%; --angulo: 19"></span>
+        <span class="radar-eco" style="--x: 30%; --y: 58%; --angulo: 248"></span>
+      </div>
       <div class="contenedor">
         <span class="eyebrow">Julio Ixcoy · OSINT · SOCMINT · Guatemala</span>
         <h1>OSINT y SOCMINT en Guatemala: entender lo que se dice en redes para saber qué hacer</h1>
@@ -108,6 +116,10 @@
           <a class="btn primario" href="#manuales">Ver los manuales</a>
         </div>
       </div>
+      <button class="radar-pausa" type="button" id="radar-pausa" aria-label="Pausar el radar">
+        <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></svg>
+      </button>
     </section>
 
     <section id="temas" aria-labelledby="t-temas">

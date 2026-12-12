@@ -101,7 +101,7 @@
           <span>Menú</span>
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html">Inicio</a></li>
+          <li><a href="https://juli0f.github.io/">Inicio</a></li>
           <li class="nav-dropdown">
             <button class="dropdown-trigger es-actual" type="button" aria-expanded="false" aria-controls="menu-docs" popovertarget="menu-docs">
               Docs
@@ -127,7 +127,7 @@
             </ul>
           </li>
           <li><a href="reflexiones/index.html">Reflexiones</a></li>
-          <li><a href="index.html#perfil">Sobre mí</a></li>
+          <li><a href="https://juli0f.github.io/#perfil">Sobre mí</a></li>
         </ul>
       </nav>
       <button class="tema-boton" type="button" id="tema-boton">
@@ -142,6 +142,14 @@
   <main id="contenido">
     <article>
       <section class="hero">
+        <div class="radar" aria-hidden="true">
+          <div class="radar-mapa"></div>
+          <div class="radar-barrido"></div>
+          <span class="radar-eco" style="--x: 55%; --y: 66%; --angulo: 163"></span>
+          <span class="radar-eco" style="--x: 66%; --y: 58%; --angulo: 117"></span>
+          <span class="radar-eco" style="--x: 58%; --y: 27%; --angulo: 19"></span>
+          <span class="radar-eco" style="--x: 30%; --y: 58%; --angulo: 248"></span>
+        </div>
         <div class="contenedor">
           <nav class="migas" aria-label="Ruta de navegación">
             <ol>
@@ -155,6 +163,10 @@
           <p class="respuesta-corta">Un análisis SOCMINT pasa por diez pasos: preparar el entorno, definir la pregunta, armar un diccionario de búsqueda, recolectar por plataforma, transcribir los videos, normalizar y seudonimizar, ubicar el contenido, clasificar las narrativas, analizar la red de cuentas y escribir el informe. Este manual explica cada paso con ejemplos de Guatemala y el código que uso en este sitio.</p>
           <p class="firma">Por <a href="index.html#perfil" rel="author">Julio Ixcoy</a> · Actualizado el <time datetime="2026-11-29">29 de noviembre de 2026</time> · Lectura de 25 minutos</p>
         </div>
+        <button class="radar-pausa" type="button" id="radar-pausa" aria-label="Pausar el radar">
+          <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></svg>
+        </button>
       </section>
 
       <section aria-labelledby="t-indice">
