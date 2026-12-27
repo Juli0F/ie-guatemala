@@ -10,7 +10,8 @@ Usa fotos oficiales (del partido, de la municipalidad o del propio aspirante) y 
 | `juan-fernando-lopez-fuentes.png` | Juan Fernando López Fuentes | |
 | `erick-rolando-tijerino-ovando.png` | Erick Rolando Tijerino Ovando | Sitio web del partido|
 | `percy-ivan-aguilar-argueta.webp` | Percy Iván Aguilar Argueta | |
-| `julio-de-la-roca.webp` | Julio de la Roca | |
+| `carlos-de-jesus-lopez-cahuex.webp` | Carlos de Jesús López Cahuex | |
+| `cesar-samuel-queme-macario.webp` | César Samuel Quemé Macario | |
 | `aldo-fernando-herrera-scheel.webp` | Aldo Fernando Herrera Scheel | «Foto: Gobierno», vía [Emisoras Unidas, 29 oct. 2024](https://emisorasunidas.com/2024/10/29/presidente-arevalo-renuncia-gobernador-quetzaltenango/) |
 | `benjamin-armando-paniagua-rodriguez.webp` | Benjamín Armando Paniagua Rodríguez | «Foto La Hora Facebook – Armando Paniagua», vía [La Hora, 6 may. 2023](https://lahora.gt/?p=633353) |
 | `erick-dario-nufio-vicente.webp` | Erick Darío Nufio Vicente | |
