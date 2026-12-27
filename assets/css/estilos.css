@@ -733,6 +733,59 @@ tbody tr:hover { background: var(--surface-2); }
 .nodo-candidato .foto { object-fit: cover; object-position: center top; padding: 0; }
 .nodo-pendiente { border-style: dashed; cursor: default; color: var(--muted); }
 
+/* Grafo de conexiones: aspirante → partidos → personas */
+.grafo { container-type: inline-size; position: relative; isolation: isolate; padding-block: 0.5rem 1rem; }
+.grafo ul { list-style: none; margin: 0; padding: 0; }
+.grafo .nodo { align-content: start; position: relative; }
+.grafo .nodo .inicial, .tarjeta-conexion .inicial {
+  inline-size: 3.2rem; block-size: 3.2rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: 1.1rem; background: var(--surface-2); color: var(--accent);
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.grafo .foto, .tarjeta-conexion .foto { object-fit: cover; object-position: center top; padding: 0; }
+.grafo .nodo .siglas, .tarjeta-conexion .siglas { font-size: 0.72rem; }
+.grafo-lineas { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; color: var(--muted); }
+.grafo-lineas path { fill: none; stroke: currentColor; stroke-width: 2; }
+.grafo-lineas marker path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* Estrecho: lista vertical con un tronco a la izquierda */
+.grafo-ramas { display: grid; gap: 1rem; margin-block-start: 1rem !important; }
+.grafo-ramas > li, .grafo-hijos > li { position: relative; padding-inline-start: 1.5rem; border-inline-start: 2px solid var(--border); }
+.grafo-hijos { margin: 0.6rem 0 0 1rem !important; }
+.grafo-ramas .nodo { inline-size: 100%; grid-template-columns: auto 1fr; justify-items: start; text-align: start; column-gap: 0.8rem; }
+.grafo-ramas .nodo .inicial { grid-row: span 2; }
+.grafo-ramas .nodo small { align-self: start; }
+.grafo > .nodo-candidato { margin-inline: auto; }
+.grafo-lineas { display: none; }
+@container (width >= 56rem) {
+  .grafo-lineas { display: block; }
+  .grafo-ramas { display: flex; justify-content: space-between; gap: 0.75rem; margin-block-start: 4.5rem !important; padding-inline: 2.5rem !important; }
+  .grafo-ramas > li { flex: 1 1 0; max-inline-size: 10rem; }
+  .grafo-ramas > li, .grafo-hijos > li { padding: 0; border: 0; }
+  .grafo-hijos { margin: 3.5rem 0 0 !important; }
+  .grafo-ramas .nodo { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 0.7rem 0.5rem; min-block-size: 9.5rem; }
+  .grafo-ramas .nodo .inicial { grid-row: auto; }
+}
+.tarjeta-conexion {
+  inline-size: min(22rem, calc(100vw - 2rem)); max-block-size: min(70dvh, 33rem); overflow-y: auto; padding: 1.1rem;
+  background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+}
+.tarjeta-cabecera { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; margin-block-end: 0.7rem; }
+.tarjeta-cabecera .inicial { grid-row: span 2; }
+.tarjeta-conexion .tarjeta-cabecera .foto { inline-size: 5rem; block-size: 5rem; }
+.credito-foto { margin: 0.8rem 0 0; padding-block-start: 0.5rem; border-block-start: 1px solid var(--border); }
+.tarjeta-cabecera h3 { margin: 0; font-size: 1.1rem; align-self: end; }
+.tarjeta-cabecera p { margin: 0; color: var(--muted); font-size: 0.88rem; align-self: start; }
+.grafo .tarjeta-conexion ul { display: grid; gap: 0.6rem; font-size: 0.93rem; }
+.grafo [interestfor] {
+  --interest-delay-start: 0.15s; interest-delay-start: var(--interest-delay-start);
+  --interest-delay-end: 0.25s; interest-delay-end: var(--interest-delay-end);
+}
+/* Sin position-area, la tarjeta queda centrada en la ventana */
+@supports (position-area: block-end) {
+  .tarjeta-conexion { inset: auto; margin: 0.4rem; position-area: block-end; position-try-fallbacks: flip-block, inline-end, inline-start; }
+}
+
 /* Triángulo de advertencia junto a los porcentajes de la encuesta */
 .alerta-encuesta {
   display: inline-grid; place-items: center; vertical-align: -0.2em;

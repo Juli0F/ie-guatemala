@@ -7,6 +7,7 @@ Lee data/candidatos_xela_2027.json y:
 - actualiza las URL de esas páginas en sitemap.xml (marcadores candidatos).
 
 Fotos: assets/img/candidatos/<id>.<ext>. Si no hay foto, se muestran las iniciales.
+Fotos del grafo de conexiones: assets/img/conexiones/<id>.<ext>.
 
 Uso: python analisis/generar_candidatos.py
 """
@@ -21,8 +22,10 @@ PAGINA = RAIZ / "miscelanea" / "candidatos-xela-2027.html"
 CARPETA_PERFILES = RAIZ / "miscelanea" / "candidatos-xela-2027"
 SITEMAP = RAIZ / "sitemap.xml"
 FOTOS = RAIZ / "assets" / "img" / "candidatos"
+FOTOS_CONEXIONES = RAIZ / "assets" / "img" / "conexiones"
 EXTENSIONES = (".webp", ".avif", ".jpg", ".jpeg", ".png")
 SITIO = "https://juli0f.github.io/ie-guatemala/"
+SCRIPT_GRAFO = '\n  <script src="../../assets/js/conexiones.js" type="module"></script>'
 URL_INDICE = SITIO + "miscelanea/candidatos-xela-2027.html"
 
 ETIQUETA_ESTADO = {
@@ -274,6 +277,72 @@ def arbol(a, fuentes):
 """
 
 
+# ---------- Grafo de conexiones ----------
+# En el JSON, cada aspirante puede tener "grafo": una lista de nodos
+#   {"id", "nombre", "rol", "siglas"?, "directo"?, "foto"?: {"t", "u"} (crédito), "hechos": [{"t", "f"}], "hijos"?: [nodos]}
+# "directo" agrega una flecha curva desde el aspirante hasta un nodo de segundo nivel.
+# Las líneas las dibuja assets/js/conexiones.js; sin script queda la lista anidada.
+
+def avatar_conexion(n):
+    for ext in EXTENSIONES:
+        if (FOTOS_CONEXIONES / f'{n["id"]}{ext}').is_file():
+            return (f'<img class="inicial foto" src="../../assets/img/conexiones/{n["id"]}{ext}" alt=""'
+                    ' width="96" height="96" loading="lazy" decoding="async">')
+    if n.get("siglas"):
+        return f'<span class="inicial siglas" aria-hidden="true">{e(n["siglas"])}</span>'
+    return f'<span class="inicial" aria-hidden="true">{iniciales(n["nombre"])}</span>'
+
+
+def nodo_grafo(n, fuentes, sangria):
+    s = " " * sangria
+    tarjeta = f'c-{n["id"]}'
+    directo = " data-directo" if n.get("directo") else ""
+    lineas = [
+        f"{s}<li>",
+        f'{s}  <button type="button" class="nodo" popovertarget="{tarjeta}" popovertargetaction="show" interestfor="{tarjeta}"{directo}>'
+        f'{avatar_conexion(n)}<strong>{e(n["nombre"])}</strong><small>{e(n["rol"])}</small></button>',
+        f'{s}  <div id="{tarjeta}" class="tarjeta-conexion" popover role="group" aria-labelledby="{tarjeta}-t">',
+        f'{s}    <div class="tarjeta-cabecera">{avatar_conexion(n)}<h3 id="{tarjeta}-t">{e(n["nombre"])}</h3><p>{e(n["rol"])}</p></div>',
+        f"{s}    <ul>",
+    ]
+    lineas += [f'{s}      <li>{e(h["t"])} {citar(h["f"], fuentes)}</li>' for h in n["hechos"]]
+    lineas.append(f"{s}    </ul>")
+    if n.get("foto"):
+        lineas.append(f'{s}    <p class="fuente credito-foto">Foto: <a href="{e(n["foto"]["u"])}">{e(n["foto"]["t"])}</a></p>')
+    lineas.append(f"{s}  </div>")
+    if n.get("hijos"):
+        lineas.append(f'{s}  <ul class="grafo-hijos">')
+        lineas += [nodo_grafo(h, fuentes, sangria + 4) for h in n["hijos"]]
+        lineas.append(f"{s}  </ul>")
+    lineas.append(f"{s}</li>")
+    return "\n".join(lineas)
+
+
+def conexiones(a, fuentes):
+    if not a.get("grafo"):
+        return """    <section aria-labelledby="t-conexiones">
+      <div class="contenedor prosa">
+        <h2 id="t-conexiones">Conexiones políticas</h2>
+        <p>En esta sección iré agregando las relaciones del aspirante con partidos, funcionarios, financistas y empresas, cada una con su fuente.</p>
+      </div>
+    </section>"""
+    ramas = "\n".join(nodo_grafo(n, fuentes, 12) for n in a["grafo"])
+    return f"""    <section aria-labelledby="t-conexiones">
+      <div class="contenedor prosa">
+        <h2 id="t-conexiones">Conexiones políticas</h2>
+        <p>Partidos y personas con los que se ha relacionado {e(a.get("alias") or a["nombre"])}. Pasa el cursor sobre un recuadro, o tócalo, para ver el dato y su fuente. Una conexión no implica responsabilidad en lo que haga la otra persona.</p>
+      </div>
+      <div class="contenedor">
+        <div class="grafo">
+          <a class="nodo nodo-candidato" href="#t-ficha">{avatar(a, "../../")}<strong>{e(a["nombre"])}</strong><small>{e(ETIQUETA_ESTADO[a["estado"]])} · {e(a.get("partido_2027") or "Sin partido confirmado")}</small></a>
+          <ul class="grafo-ramas">
+{ramas}
+          </ul>
+        </div>
+      </div>
+    </section>"""
+
+
 # ---------- Página general ----------
 
 def resumen(datos):
@@ -438,7 +507,7 @@ def pagina_perfil(a, datos, cabecera_sitio, pie_sitio, fecha):
   <link rel="icon" href="../../assets/img/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/estilos.css">
   <script src="../../assets/js/nav.js" defer></script>
-  <script src="../../assets/js/modales.js" type="module"></script>
+  <script src="../../assets/js/modales.js" type="module"></script>{SCRIPT_GRAFO if a.get("grafo") else ""}
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -474,12 +543,7 @@ def pagina_perfil(a, datos, cabecera_sitio, pie_sitio, fecha):
       </div>
     </section>
 
-    <section aria-labelledby="t-conexiones">
-      <div class="contenedor prosa">
-        <h2 id="t-conexiones">Conexiones políticas</h2>
-        <p>En esta sección iré agregando las relaciones del aspirante con partidos, funcionarios, financistas y empresas, cada una con su fuente.</p>
-      </div>
-    </section>
+{conexiones(a, fuentes)}
 
     <section aria-labelledby="t-otros">
       <div class="contenedor prosa">

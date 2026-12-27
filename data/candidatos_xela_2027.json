@@ -174,6 +174,30 @@
     "rm-concejo": {
       "t": "Región Más, Concejo Municipal 2024-2028",
       "u": "https://www.regionmas.com/blog/post/humanista-sbx-y-valor-formarn-el-concejo-municipal-de-quetzaltenango-2024-2028"
+    },
+    "fb-valor": {
+      "t": "Valor Xela en Facebook, 21 sep. 2026",
+      "u": "https://www.facebook.com/reel/1029707373416939/"
+    },
+    "fb-queme": {
+      "t": "Ing. César Quemé en Facebook, 15 dic. 2026",
+      "u": "https://www.facebook.com/reel/1801084357634685/"
+    },
+    "tvo-cabal": {
+      "t": "TVO Xela en Facebook, 29 nov. 2026",
+      "u": "https://www.facebook.com/noticierotvo/posts/1817153950416358/"
+    },
+    "pc-visas": {
+      "t": "Prensa Comunitaria, 23 dic. 2026",
+      "u": "https://prensacomunitaria.org/2026/12/estados-unidos-revoca-visas-a-20-figuras-politicas-de-guatemala-a-un-mes-de-la-convocatoria-a-elecciones-generales/"
+    },
+    "eu-cifuentes": {
+      "t": "Emisoras Unidas, 17 nov. 2024",
+      "u": "https://emisorasunidas.com/2024/11/17/quien-es-teodulo-cifuentes-nuevo-presidente-del-oj/"
+    },
+    "lahora-cifuentes": {
+      "t": "La Hora, 13 oct. 2025",
+      "u": "https://lahora.gt/nacionales/diego/2025/10/13/bloque-dominante-de-la-csj-en-la-mira-denuncian-a-cifuentes-y-garcia-villatoro-por-nombramientos-irregulares-de-magistrados-de-sala/"
     }
   },
   "aspirantes": [
@@ -181,9 +205,9 @@
       "id": "juan-fernando-lopez-fuentes",
       "nombre": "Juan Fernando López Fuentes",
       "alias": "JF",
-      "estado": "reportado",
+      "estado": "proclamado",
       "partido_2027": "Cabal",
-      "partido_nota": "Ojo con mi Pisto y eP Investiga reportan que buscará un tercer periodo con Cabal. No encontré la nota o el acta de su proclamación como candidato a alcalde.",
+      "partido_nota": "Cabal lo confirmó como su candidato a la alcaldía durante su Asamblea Nacional Extraordinaria del domingo 29 de noviembre de 2026, en la ciudad de Guatemala, según TVO Xela.",
       "encuesta": 15.8,
       "perfil": "Alcalde de Quetzaltenango desde enero de 2020. Empresario de la construcción, farmacias y agroindustria. Presidió el club Xelajú MC de 2008 a 2010.",
       "perfil_fuentes": [
@@ -255,6 +279,12 @@
             ]
           },
           {
+            "t": "El 29 de noviembre de 2026 Cabal lo confirmó como candidato a la alcaldía de Quetzaltenango en su Asamblea Nacional Extraordinaria.",
+            "f": [
+              "tvo-cabal"
+            ]
+          },
+          {
             "t": "En diciembre de 2026, Ojo con mi Pisto reportó que buscará su tercer periodo con Cabal.",
             "f": [
               "ojo-cambian"
@@ -263,9 +293,21 @@
         ],
         "Conexiones": [
           {
+            "t": "En marzo de 2025, Sandra Torres, dirigente de la UNE, confirmó en Facebook que López asumía la secretaría departamental del partido y le dio la bienvenida.",
+            "f": [
+              "ojo-une"
+            ]
+          },
+          {
             "t": "Según fuentes citadas por la prensa, se reunió en un hotel de Xela con el diputado Luis Fernando Aguirre Estrada, jefe de la bancada de Cabal, para acordar una alianza.",
             "f": [
               "lpo-cabal"
+            ]
+          },
+          {
+            "t": "El 23 de diciembre de 2026, Estados Unidos incluyó al diputado Luis Fernando Aguirre Estrada, de Cabal, en una lista de 20 políticos guatemaltecos a quienes revocó o negó la visa.",
+            "f": [
+              "pc-visas"
             ]
           },
           {
@@ -353,7 +395,7 @@
         ]
       },
       "pendientes": [
-        "Fecha y acta de su proclamación por Cabal.",
+        "Si Cabal también lo eligió en asamblea municipal en Xela y quiénes integran su planilla.",
         "Estado actual del caso por la tala en el parque Benito Juárez.",
         "Resolución del antejuicio por los cobros de Xelafer 2025: solo encontré la versión del denunciante.",
         "Salario mensual de Q110,196.88 que circula en redes y prensa: no encontré la fuente en un formato que pudiera leer."
@@ -362,6 +404,215 @@
         "Fernando López",
         "Juan Fernando López",
         "López Fuentes"
+      ],
+      "grafo": [
+        {
+          "id": "une",
+          "nombre": "UNE",
+          "siglas": "UNE",
+          "rol": "Secretario departamental, 2025-2026",
+          "hechos": [
+            {
+              "t": "En marzo de 2025 López asumió la secretaría departamental del partido en Quetzaltenango.",
+              "f": [
+                "ojo-une"
+              ]
+            },
+            {
+              "t": "En mayo de 2026, según fuentes de la UNE, fue separado del partido.",
+              "f": [
+                "lpo-cabal"
+              ]
+            }
+          ],
+          "hijos": [
+            {
+              "id": "sandra-torres",
+              "nombre": "Sandra Torres",
+              "rol": "Dirigente de la UNE",
+              "directo": true,
+              "hechos": [
+                {
+                  "t": "En marzo de 2025 confirmó en Facebook que López asumía la secretaría departamental y le dio la bienvenida.",
+                  "f": [
+                    "ojo-une"
+                  ]
+                },
+                {
+                  "t": "El 23 de diciembre de 2026, Estados Unidos la incluyó en una lista de 20 políticos guatemaltecos a quienes revocó o negó la visa.",
+                  "f": [
+                    "pc-visas"
+                  ]
+                }
+              ],
+              "foto": {
+                "t": "Embajada de EE. UU., 2016 (dominio público)",
+                "u": "https://commons.wikimedia.org/wiki/File:Sandra_Torres_(Embassy)_(cropped).jpg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "humanista",
+          "nombre": "Humanista",
+          "siglas": "PHG",
+          "rol": "Alcalde electo en 2019 y 2023",
+          "hechos": [
+            {
+              "t": "Con este partido ganó la alcaldía en 2019 y la reelección en 2023.",
+              "f": [
+                "wiki-2019",
+                "lahora-2023"
+              ]
+            },
+            {
+              "t": "En enero de 2025 el TSE anunció la cancelación del partido.",
+              "f": [
+                "ojo-une"
+              ]
+            }
+          ],
+          "hijos": [
+            {
+              "id": "darwin-lopez",
+              "nombre": "Darwin López",
+              "rol": "Hijo; excandidato a diputado",
+              "hechos": [
+                {
+                  "t": "Es hijo del alcalde y fue candidato a diputado por Humanista en 2023.",
+                  "f": [
+                    "wiki-jf",
+                    "ojo-une"
+                  ]
+                }
+              ],
+              "foto": {
+                "t": "Región Más, 25 may. 2023",
+                "u": "https://www.regionmas.com/blog/post/darwin-lpez-encabeza-planilla-de-diputados-por-quetzaltenango-con-el-partido-humanista"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ucn",
+          "nombre": "UCN",
+          "siglas": "UCN",
+          "rol": "Candidato a diputado, 2015",
+          "hechos": [
+            {
+              "t": "Ganó una diputación distrital en 2015, pero el TSE no le dio el cargo por ser contratista del Estado.",
+              "f": [
+                "ojo-2019"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lider",
+          "nombre": "Líder",
+          "siglas": "LÍDER",
+          "rol": "Candidato a alcalde, 2011",
+          "hechos": [
+            {
+              "t": "Compitió por primera vez por la alcaldía de Quetzaltenango y no resultó electo.",
+              "f": [
+                "wiki-jf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xelaju-mc",
+          "nombre": "Club Xelajú MC",
+          "siglas": "XMC",
+          "rol": "Presidente, 2008-2010",
+          "hechos": [
+            {
+              "t": "Presidió el club de 2008 a 2010.",
+              "f": [
+                "lpo-cabal"
+              ]
+            }
+          ],
+          "hijos": [
+            {
+              "id": "teodulo-cifuentes",
+              "nombre": "Teódulo Cifuentes",
+              "rol": "Expresidente de la Corte Suprema y exdirectivo del club",
+              "hechos": [
+                {
+                  "t": "Teódulo Cifuentes, quien estuvo en la directiva de Xelajú MC de 2010 a 2018, firmó como magistrado de la Sala Cuarta la resolución que declaró vacantes cuatro curules de concejales de SBX. Un mes antes, el alcalde le entregó una medalla.",
+                  "f": [
+                    "lpo-monologo"
+                  ]
+                },
+                {
+                  "t": "Fue electo magistrado de la Corte Suprema de Justicia para 2024-2029 y la presidió de 2024 a 2025. Antes presidió la Sala Cuarta de la Corte de Apelaciones, en Quetzaltenango.",
+                  "f": [
+                    "eu-cifuentes",
+                    "lahora-cifuentes"
+                  ]
+                }
+              ],
+              "foto": {
+                "t": "Gobierno de Guatemala, 2024 (dominio público)",
+                "u": "https://commons.wikimedia.org/wiki/File:20241122_BC_PRESIDENTE_BERNARDO_AREVALO_SOSTUVO_REUNION_CON_TEODULO_CIFUENTES_PRESIDENTE_DEL_OJ_Y_CSJ_0005_(cropped).jpg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cabal",
+          "nombre": "Cabal",
+          "siglas": "CABAL",
+          "rol": "Partido actual, 2026",
+          "hechos": [
+            {
+              "t": "El 29 de noviembre de 2026 lo confirmó como candidato a la alcaldía en su asamblea nacional.",
+              "f": [
+                "tvo-cabal"
+              ]
+            },
+            {
+              "t": "En octubre de 2026 se reportó su incorporación al partido.",
+              "f": [
+                "dla-esfinge"
+              ]
+            }
+          ],
+          "hijos": [
+            {
+              "id": "luis-aguirre",
+              "nombre": "Luis Fernando Aguirre Estrada",
+              "rol": "Diputado y secretario general de Cabal",
+              "directo": true,
+              "hechos": [
+                {
+                  "t": "Es diputado y secretario general de Cabal.",
+                  "f": [
+                    "ep-cabal"
+                  ]
+                },
+                {
+                  "t": "Según fuentes citadas por la prensa, se reunió con López en un hotel de Xela para acordar una alianza.",
+                  "f": [
+                    "lpo-cabal"
+                  ]
+                },
+                {
+                  "t": "El 23 de diciembre de 2026, Estados Unidos lo incluyó en una lista de 20 políticos guatemaltecos a quienes revocó o negó la visa.",
+                  "f": [
+                    "pc-visas"
+                  ]
+                }
+              ],
+              "foto": {
+                "t": "eP Investiga, nov. 2026",
+                "u": "https://epinvestiga.com/actualidad/un-homenaje-a-un-narco-senalados-de-corrupcion-y-reeleccion-los-candidatos-detras-del-binomio-de-cabal/"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -475,6 +726,12 @@
               "pc-2023",
               "lpo-26",
               "s100-queme"
+            ]
+          },
+          {
+            "t": "También es hermano de Tito Quemé, a quien Victoria eligió para la primera casilla de su planilla a diputados por Quetzaltenango en diciembre de 2026.",
+            "f": [
+              "fb-queme"
             ]
           }
         ]
@@ -900,6 +1157,12 @@
             ]
           },
           {
+            "t": "El 19 de septiembre de 2026 Valor lo nombró coordinador municipal del partido en Quetzaltenango.",
+            "f": [
+              "fb-valor"
+            ]
+          },
+          {
             "t": "En octubre de 2026 Diario de Los Altos describió su trabajo territorial y en redes sociales de cara a la elección municipal.",
             "f": [
               "dla-esfinge"
@@ -908,13 +1171,13 @@
         ]
       },
       "pendientes": [
-        "Confirmación de Valor y fecha de su proclamación, si la hay."
+        "Fecha y acta de su proclamación por Valor, si la hay."
       ],
       "variantes": [
         "Baltazar Pez"
       ],
-      "partido_2027": "Valor, según prensa",
-      "partido_nota": "La Prensa de Occidente, que cita un estudio de la consultora Grupo Estrategia, dice que «ahora buscaría competir con Valor». No encontré confirmación del partido ni su proclamación."
+      "partido_2027": "Valor",
+      "partido_nota": "Valor lo nombró coordinador municipal en Quetzaltenango el 19 de septiembre de 2026, y La Prensa de Occidente reportó que buscaría la alcaldía con ese partido. No encontré su proclamación como candidato."
     },
     {
       "id": "osward-patric-gramajo-matsui",
